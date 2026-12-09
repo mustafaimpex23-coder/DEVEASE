@@ -41,7 +41,7 @@ main{padding:30px 0 80px}
 .rows .r .fill{position:absolute;left:0;top:7px;bottom:7px;background:#E5ECF9;border-radius:6px;z-index:0}
 .rows .r .n{font-variant-numeric:tabular-nums;color:var(--muted);position:relative;z-index:1;padding-right:8px}
 .rows .empty{color:var(--muted-2);font-weight:600;font-size:.9rem}
-.chart{display:flex;align-items:flex-end;gap:3px;height:170px;padding-top:10px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:150px;padding-top:10px}
 .chart .c{flex:1;background:var(--azul);border-radius:4px 4px 0 0;min-height:2px;position:relative}
 .chart .c:hover{background:var(--terra)}
 .chart .c span{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.72rem;padding:3px 7px;border-radius:6px;white-space:nowrap;margin-bottom:4px}
@@ -67,6 +67,18 @@ main{padding:30px 0 80px}
 .login{max-width:420px;margin:9vh auto;background:#fff;border-radius:22px;padding:34px;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--azul)}
 .login h1{font-size:2rem}
 .hidden{display:none!important}
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1FAF5B;margin-right:7px;box-shadow:0 0 0 0 rgba(31,175,91,.6);animation:pulse 1.6s infinite;vertical-align:1px}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(31,175,91,0)}100%{box-shadow:0 0 0 0 rgba(31,175,91,0)}}
+.mini-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:8px}
+.mini-kpis div{background:#F6F8FC;border-radius:12px;padding:10px 14px}
+.mini-kpis b{font-family:var(--f-display);font-size:1.5rem;display:block}
+.mini-kpis span{font-size:.75rem;color:var(--muted);font-weight:700}
+@media (max-width:700px){.mini-kpis{grid-template-columns:repeat(2,1fr)}}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl td{padding:9px 6px;border-bottom:1px solid #EEF1F6;vertical-align:top}
+.tbl td:last-child{text-align:right;white-space:nowrap;color:var(--muted);font-weight:700}
+.tbl .sub{display:block;color:var(--muted-2);font-size:.8rem;font-weight:600}
+.flag{font-size:1.15rem;margin-right:6px}
 .note{font-size:.85rem;color:var(--muted)}
 </style>
 </head>
@@ -80,7 +92,17 @@ main{padding:30px 0 80px}
     <div class="form-status" id="login-status"></div>
     <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" required autocomplete="username"></div>
     <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" required autocomplete="current-password"></div>
-    <button class="btn btn-blue" style="width:100%" type="submit">Sign in</button>
+    <button class="btn btn-blue" style="width:100%" type="submit" id="l-btn">Sign in</button>
+    <p class="note" style="margin:16px 0 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <a href="#" id="l-forgot">Forgot password?</a><a href="#" id="l-signup">First time? Create your login</a>
+    </p>
+  </form>
+  <form class="login hidden" id="reset-form">
+    <a class="brand" href="/" style="margin-bottom:20px"><span class="brand-tile tile-a"></span><span class="brand-name">DevEase<small>Admin panel</small></span></a>
+    <h1>Set a new password</h1>
+    <div class="form-status" id="reset-status"></div>
+    <div class="field"><label for="r-pass">New password (min. 8 characters)</label><input id="r-pass" type="password" minlength="8" required autocomplete="new-password"></div>
+    <button class="btn btn-blue" style="width:100%" type="submit">Save password</button>
   </form>
 </section>
 
@@ -88,7 +110,7 @@ main{padding:30px 0 80px}
   <header class="adm-top"><div class="wrap">
     <a class="brand" href="/" target="_blank"><span class="brand-tile tile-a"></span><span class="brand-name">DevEase<small>Admin panel</small></span></a>
     <div class="tabs" role="tablist">
-      <button class="on" data-tab="traffic">Traffic</button>
+      <button class="on" data-tab="traffic">Analytics</button>
       <button data-tab="queries">Enquiries<span class="badge hidden" id="new-badge">0</span></button>
     </div>
     <div class="right"><span id="who" class="tb-hide"></span><button class="logout" id="logout">Log out</button></div>
@@ -97,27 +119,36 @@ main{padding:30px 0 80px}
   <main class="wrap">
     <section id="tab-traffic">
       <div class="bar-row">
-        <h1>Where your traffic comes from</h1>
-        <div class="seg" id="range"><button data-d="1">Today</button><button data-d="7">7 days</button><button data-d="30" class="on">30 days</button><button data-d="90">90 days</button></div>
+        <h1>Analytics</h1>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <div class="seg" id="range"><button data-d="1" class="on">Today</button><button data-d="7">7 days</button><button data-d="30">30 days</button><button data-d="90">90 days</button></div>
+          <button class="mini" id="an-ref">Refresh</button>
+        </div>
       </div>
       <div class="kpis">
-        <div class="kpi"><small>Page views</small><b id="k-views">–</b></div>
-        <div class="kpi"><small>Visitors</small><b id="k-visitors">–</b></div>
-        <div class="kpi"><small>Views today</small><b id="k-today">–</b></div>
-        <div class="kpi"><small>Enquiries</small><b id="k-queries">–</b></div>
-        <div class="kpi hl"><small>New enquiries</small><b id="k-new">–</b></div>
+        <div class="kpi hl"><small><span class="live-dot"></span>On the website now</small><b id="k-live">–</b></div>
+        <div class="kpi"><small>Visitors today</small><b id="k-today">–</b></div>
+        <div class="kpi"><small>Visitors · <span id="k-rname">today</span></small><b id="k-visitors">–</b></div>
+        <div class="kpi"><small>Page views · <span id="k-rname2">today</span></small><b id="k-views">–</b></div>
+        <div class="kpi"><small>Average time on site</small><b id="k-dur">–</b></div>
       </div>
       <div class="panels">
-        <div class="panel wide"><h2>Views per day</h2><div class="chart" id="chart"></div><div class="axis" id="axis"></div></div>
-        <div class="panel"><h2>Traffic source (Google, Instagram, direct…)</h2><div class="rows" id="p-source"></div></div>
-        <div class="panel"><h2>Country</h2><div class="rows" id="p-country"></div></div>
-        <div class="panel"><h2>Top pages</h2><div class="rows" id="p-page"></div></div>
-        <div class="panel"><h2>Referring websites</h2><div class="rows" id="p-ref"></div></div>
-        <div class="panel"><h2>Device</h2><div class="rows" id="p-device"></div></div>
+        <div class="panel wide"><h2>Who is on the website now</h2><div id="p-live"></div></div>
+        <div class="panel wide"><h2>Views every minute (last 60 minutes)</h2>
+          <div class="mini-kpis" id="pm-kpis"></div>
+          <div class="chart" id="chart-min"></div><div class="axis" id="axis-min"></div></div>
+        <div class="panel wide" id="perday-wrap"><h2>Visitors per day</h2><div class="chart" id="chart"></div><div class="axis" id="axis"></div></div>
+        <div class="panel"><h2>Countries — where visitors are</h2><div class="rows" id="p-country"></div></div>
+        <div class="panel"><h2>Cities</h2><div class="rows" id="p-city"></div></div>
+        <div class="panel"><h2>Where visitors come from</h2><div class="rows" id="p-source"></div></div>
+        <div class="panel"><h2>Most viewed pages</h2><div class="rows" id="p-page"></div></div>
+        <div class="panel"><h2>Devices</h2><div class="rows" id="p-device"></div></div>
         <div class="panel"><h2>Site language viewed</h2><div class="rows" id="p-lang"></div></div>
+        <div class="panel wide"><h2>Latest visits</h2><div id="p-recent"></div></div>
         <div class="panel wide"><h2>Campaigns (utm_campaign)</h2><div class="rows" id="p-camp"></div>
           <p class="note" style="margin-top:12px">Tip: add <code>?utm_source=instagram&amp;utm_campaign=bio</code> to links you share, so each one shows up here separately.</p></div>
       </div>
+      <p class="note" style="margin-top:14px">Counted by the website itself without cookies. Country and city come from the visitor’s connection. Your own visits from this device are not counted. Updates every 15 seconds.</p>
     </section>
 
     <section id="tab-queries" class="hidden">
@@ -140,7 +171,7 @@ main{padding:30px 0 80px}
     seo: 'Local SEO & Google Business Profile', redesign: 'Website audit & redesign', automacao: 'n8n process automation',
     chatbot: 'AI agent / chatbot', leads: 'Lead management & follow-up', faturacao: 'Certified invoicing connection',
     integracoes: 'API & webhook integration', rag: 'Knowledge-base assistant', outro: 'Other / not sure yet' };
-  var session = null, days = 30, qfilter = 'new', allQueries = [], lastNewCount = null;
+  var session = null, days = 1, qfilter = 'new', allQueries = [], lastNewCount = null;
 
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   function $(id) { return document.getElementById(id); }
@@ -179,6 +210,52 @@ main{padding:30px 0 80px}
     if (on) { $('who').textContent = session.email || ''; loadAll(); }
   }
 
+  var ADMINS = ['deveaseinnovations@gmail.com', 'mustafaimpex23@gmail.com'];
+  var ADMIN_URL = location.origin + '/admin';
+  var loginMode = 'login';
+  function authPost(path, body, tok) {
+    return fetch(SB + path, { method: path.indexOf('/user') > -1 ? 'PUT' : 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json', Authorization: 'Bearer ' + (tok || KEY) }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error_description || j.msg || j.message || 'Something went wrong'); return j; }); });
+  }
+  $('l-signup').addEventListener('click', function (e) {
+    e.preventDefault(); loginMode = loginMode === 'signup' ? 'login' : 'signup';
+    $('l-btn').textContent = loginMode === 'signup' ? 'Create login' : 'Sign in';
+    this.textContent = loginMode === 'signup' ? 'Back to sign in' : 'First time? Create your login';
+  });
+  $('l-forgot').addEventListener('click', function (e) {
+    e.preventDefault();
+    var st = $('login-status'), em = $('l-email').value.trim().toLowerCase();
+    if (!em) { st.className = 'form-status err'; st.textContent = 'Type your email first, then press Forgot password.'; return; }
+    authPost('/auth/v1/recover?redirect_to=' + encodeURIComponent(ADMIN_URL), { email: em })
+      .then(function () { st.className = 'form-status ok'; st.textContent = 'Check ' + em + ' for a reset link. Open it on this device.'; })
+      .catch(function (err) { st.className = 'form-status err'; st.textContent = err.message; });
+  });
+  // password reset link lands here with #access_token=…&type=recovery
+  var hp = new URLSearchParams(location.hash.replace(/^#/, ''));
+  if (hp.get('type') === 'recovery' && hp.get('access_token')) {
+    var rtok = hp.get('access_token');
+    history.replaceState(null, '', location.pathname);
+    setTimeout(function () { $('login-view').classList.remove('hidden'); $('app-view').classList.add('hidden'); $('login-form').classList.add('hidden'); $('reset-form').classList.remove('hidden'); }, 0);
+    $('reset-form').addEventListener('submit', function (e) {
+      e.preventDefault(); var st = $('reset-status');
+      authPost('/auth/v1/user', { password: $('r-pass').value }, rtok)
+        .then(function () { st.className = 'form-status ok'; st.textContent = 'Password saved. You can sign in now.'; setTimeout(function () { $('reset-form').classList.add('hidden'); $('login-form').classList.remove('hidden'); }, 1200); })
+        .catch(function (err) { st.className = 'form-status err'; st.textContent = err.message; });
+    });
+  }
+  $('login-form').addEventListener('submit', function (e) {
+    if (loginMode === 'signup') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var st = $('login-status'), em = $('l-email').value.trim().toLowerCase();
+      if (ADMINS.indexOf(em) < 0) { st.className = 'form-status err'; st.textContent = 'Only DevEase admin emails can create a login.'; return; }
+      authPost('/auth/v1/signup?redirect_to=' + encodeURIComponent(ADMIN_URL), { email: em, password: $('l-pass').value })
+        .then(function (j) {
+          if (j.access_token) { saveSession({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (j.expires_in || 3600), email: em }); show(); return; }
+          st.className = 'form-status ok'; st.textContent = 'Login created. Open the confirmation email sent to ' + em + ', then sign in here.';
+        })
+        .catch(function (err) { st.className = 'form-status err'; st.textContent = /registered/i.test(err.message) ? 'This email already has a login. Use Sign in or Forgot password.' : err.message; });
+    }
+  });
   $('login-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var st = $('login-status'); st.className = 'form-status wait'; st.textContent = 'Signing in…';
@@ -208,30 +285,51 @@ main{padding:30px 0 80px}
     qfilter = b.dataset.s; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); renderQueries();
   });
 
-  /* ---------- traffic ---------- */
-  function rows(el, list, label) {
-    if (!list || !list.length) { $(el).innerHTML = '<div class="empty">No data yet</div>'; return; }
-    var max = Math.max.apply(null, list.map(function (x) { return x.n; }));
+  /* ---------- analytics ---------- */
+  var regionNames = null; try { regionNames = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+  function flag(cc) { cc = (cc || '').toUpperCase(); if (!/^[A-Z]{2}$/.test(cc)) return '🌐'; return String.fromCodePoint.apply(null, cc.split('').map(function (c) { return 127397 + c.charCodeAt(0); })); }
+  function cname(cc, name) { if (name) return name; try { return regionNames && /^[A-Z]{2}$/i.test(cc) ? regionNames.of(cc.toUpperCase()) : (cc || 'Unknown'); } catch (e) { return cc || 'Unknown'; } }
+  function fmtDur(s) { s = Math.round(s || 0); if (s < 60) return s + 's'; var m = Math.floor(s / 60); return m + 'm ' + (s % 60) + 's'; }
+  function ago(ts) { var d = Math.max(0, (Date.now() - new Date(ts)) / 1000); if (d < 60) return Math.round(d) + 's ago'; if (d < 3600) return Math.round(d / 60) + ' min ago'; if (d < 86400) return Math.round(d / 3600) + ' h ago'; return new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }
+  function srcLabel(k) { var m = { direct: 'Direct / typed URL', google: 'Google', instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', whatsapp: 'WhatsApp', bing: 'Bing', chatgpt: 'ChatGPT', tiktok: 'TikTok', youtube: 'YouTube' }; return m[k] || k; }
+  function rows(el, list, label, val, extra) {
+    if (!list || !list.length) { $(el).innerHTML = '<div class="empty">No visits yet</div>'; return; }
+    var max = Math.max.apply(null, list.map(val).concat([1]));
     $(el).innerHTML = list.map(function (x) {
-      var name = label ? label(x.k) : x.k;
-      return '<div class="r"><div class="fill" style="width:' + Math.max(3, Math.round(x.n / max * 100)) + '%"></div><span class="lbl" title="' + esc(x.k) + '">' + esc(name) + '</span><span class="n">' + x.n + (x.u != null ? ' · ' + x.u + ' visitors' : '') + '</span></div>';
+      return '<div class="r"><div class="fill" style="width:' + Math.max(3, Math.round(val(x) / max * 100)) + '%"></div><span class="lbl">' + label(x) + '</span><span class="n">' + val(x) + (extra ? extra(x) : '') + '</span></div>';
     }).join('');
   }
-  function srcLabel(k) { var m = { direct: 'Direct / typed URL', google: 'Google search', instagram: 'Instagram', facebook: 'Facebook', 'facebook/instagram': 'Facebook / Instagram ad link', linkedin: 'LinkedIn', whatsapp: 'WhatsApp', internal: 'Internal' }; return m[k] || k; }
+  function bars(el, axis, list, lab, val) {
+    var max = Math.max.apply(null, list.map(val).concat([1]));
+    $(el).innerHTML = list.map(function (v) { return '<div class="c" style="height:' + (val(v) / max * 100) + '%"><span>' + esc(lab(v)) + ': ' + val(v) + '</span></div>'; }).join('');
+    $(axis).innerHTML = list.length ? '<span>' + esc(lab(list[0])) + '</span><span>' + esc(lab(list[list.length - 1])) + '</span>' : '';
+  }
   function loadStats() {
-    return api('/rest/v1/rpc/devease_traffic_stats', { method: 'POST', body: { days: days } }).then(function (s) {
-      $('k-views').textContent = s.views; $('k-visitors').textContent = s.visitors; $('k-today').textContent = s.today;
-      $('k-queries').textContent = s.queries; $('k-new').textContent = s.new_queries;
-      rows('p-source', s.by_source, srcLabel); rows('p-country', s.by_country); rows('p-page', s.by_page);
-      rows('p-ref', s.referrers, function (k) { try { return new URL(k).hostname + new URL(k).pathname; } catch (e) { return k; } });
-      rows('p-device', s.by_device); rows('p-lang', s.by_lang, function (k) { return k === 'pt' ? 'Portuguese pages' : (k === 'en' ? 'English pages' : k); });
-      rows('p-camp', s.by_campaign);
-      var map = {}; (s.by_day || []).forEach(function (d) { map[d.d] = d; });
-      var out = [], n = Math.max(days, 1), max = 1;
-      for (var i = n - 1; i >= 0; i--) { var dt = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); var v = map[dt] || { d: dt, n: 0, u: 0 }; out.push(v); if (v.n > max) max = v.n; }
-      $('chart').innerHTML = out.map(function (v) { return '<div class="c" style="height:' + (v.n / max * 100) + '%"><span>' + v.d + ': ' + v.n + ' views, ' + v.u + ' visitors</span></div>'; }).join('');
-      $('axis').innerHTML = '<span>' + out[0].d + '</span><span>' + out[out.length - 1].d + '</span>';
-      setBadge(s.new_queries);
+    return api('/rest/v1/rpc/devease_analytics', { method: 'POST', body: { p_days: days, p_tz: 'Asia/Karachi' } }).then(function (a) {
+      var rn = days === 1 ? 'today' : 'last ' + days + ' days';
+      $('k-rname').textContent = rn; $('k-rname2').textContent = rn;
+      $('k-live').textContent = a.live; $('k-today').textContent = a.today_visitors;
+      $('k-visitors').textContent = a.range_visitors; $('k-views').textContent = a.range_views; $('k-dur').textContent = fmtDur(a.avg_dur);
+      $('p-live').innerHTML = (a.live_list || []).length ? '<table class="tbl">' + a.live_list.map(function (x) {
+        return '<tr><td><span class="flag">' + flag(x.country_code) + '</span><b>' + esc(cname(x.country_code, x.country)) + '</b>' + (x.city ? ' · ' + esc(x.city) : '') + '<span class="sub">' + esc(x.path) + ' · ' + esc(srcLabel(x.source || 'direct')) + ' · ' + esc(x.device || '') + '</span></td><td>' + ago(x.seen) + '</td></tr>';
+      }).join('') + '</table>' : '<div class="empty">Nobody on the website right now.</div>';
+      var pm = a.per_minute || [];
+      var sum = function (arr) { return arr.reduce(function (t, x) { return t + x.v; }, 0); };
+      $('pm-kpis').innerHTML = '<div><b>' + (pm.length ? pm[pm.length - 1].v : 0) + '</b><span>This minute</span></div><div><b>' + (pm.length > 1 ? pm[pm.length - 2].v : 0) + '</b><span>Last minute</span></div><div><b>' + sum(pm.slice(-5)) + '</b><span>Last 5 minutes</span></div><div><b>' + sum(pm) + '</b><span>Last 60 minutes</span></div>';
+      bars('chart-min', 'axis-min', pm, function (x) { return x.t; }, function (x) { return x.v; });
+      $('perday-wrap').classList.toggle('hidden', days === 1);
+      bars('chart', 'axis', a.per_day || [], function (x) { return x.d; }, function (x) { return x.visitors; });
+      rows('p-country', a.countries, function (x) { return '<span class="flag">' + flag(x.cc) + '</span>' + esc(cname(x.cc === '??' ? '' : x.cc, x.name) || 'Unknown'); }, function (x) { return x.visitors; }, function (x) { return ' visitors · ' + x.views + ' views'; });
+      rows('p-city', a.cities, function (x) { return '<span class="flag">' + flag(x.cc) + '</span>' + esc(x.k); }, function (x) { return x.visitors; }, function () { return ' visitors'; });
+      rows('p-source', a.sources, function (x) { return esc(srcLabel(x.k)); }, function (x) { return x.visitors; }, function (x) { return ' visitors · ' + x.views + ' views'; });
+      rows('p-page', a.pages, function (x) { return esc(x.k); }, function (x) { return x.views; }, function (x) { return ' views · ' + fmtDur(x.avg_dur); });
+      rows('p-device', a.devices, function (x) { return esc(x.k); }, function (x) { return x.visitors; }, function () { return ' visitors'; });
+      rows('p-lang', a.langs, function (x) { return x.k === 'pt' ? 'Portuguese pages' : (x.k === 'en' ? 'English pages' : esc(x.k)); }, function (x) { return x.views; }, function () { return ' views'; });
+      rows('p-camp', a.campaigns, function (x) { return esc(x.k); }, function (x) { return x.views; }, function () { return ' views'; });
+      $('p-recent').innerHTML = (a.recent || []).length ? '<table class="tbl">' + a.recent.map(function (x) {
+        return '<tr><td><span class="flag">' + flag(x.country_code) + '</span><b>' + esc(cname(x.country_code, x.country)) + '</b>' + (x.city ? ' · ' + esc(x.city) : '') + '<span class="sub">' + esc(x.path) + ' · ' + esc(srcLabel(x.source || 'direct')) + ' · ' + esc(x.device || '') + (x.dur ? ' · stayed ' + fmtDur(x.dur) : '') + '</span></td><td>' + ago(x.ts) + '</td></tr>';
+      }).join('') + '</table>' : '<div class="empty">Visits will appear here as soon as someone opens the website.</div>';
+      setBadge(a.new_queries);
     }).catch(function (e) { if (/not allowed/.test(e.message)) alert('This account is not a DevEase admin.'); console.error(e); });
   }
   function setBadge(n) {
@@ -310,7 +408,9 @@ main{padding:30px 0 80px}
     if (window.Notification && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (e) {} }
   }
   function refresh() { loadStats(); loadQueries(); }
-  setInterval(function () { if (session && !document.hidden) refresh(); }, 60000);
+  setInterval(function () { if (session && !document.hidden) loadStats(); }, 15000);
+  setInterval(function () { if (session && !document.hidden) loadQueries(); }, 60000);
+  $('an-ref').addEventListener('click', loadStats);
 
   try { session = JSON.parse(ls(SKEY) || 'null'); } catch (e) { session = null; }
   show();

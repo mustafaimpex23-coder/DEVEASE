@@ -114,20 +114,22 @@
   var noTrack = sget('localStorage', 'devease_notrack') === '1' || /^(localhost|127\.)/.test(location.hostname) || location.protocol === 'file:';
   if (!noTrack && window.fetch) {
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-    var region = (navigator.language || '').split('-')[1];
-    var country = TZ_COUNTRY[tz] || (region ? 'Region ' + region.toUpperCase() : null);
-    var w = window.innerWidth || 1200;
-    var row = {
-      path: location.pathname.slice(0, 300), lang: LANG,
-      referrer: (document.referrer || '').slice(0, 500), source: touch.source, medium: touch.medium,
-      campaign: touch.campaign || null, country: country, timezone: tz.slice(0, 60),
-      device: w < 700 ? 'mobile' : (w < 1100 ? 'tablet' : 'desktop'), visitor_id: visitorId()
-    };
-    fetch(SB_URL + '/rest/v1/devease_views', {
-      method: 'POST', keepalive: true,
-      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-      body: JSON.stringify(row)
-    }).catch(function () {});
+    function uuid() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+    }
+    var visitId = uuid(), started = Date.now(), active = 0, lastTick = Date.now();
+    var q = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'gclid', 'fbclid'].forEach(function (k) { var v = new URLSearchParams(location.search).get(k); if (v) q[k] = v.slice(0, 120); });
+    function send(body) {
+      var data = JSON.stringify(body);
+      try { if (navigator.sendBeacon && navigator.sendBeacon('/api/track', new Blob([data], { type: 'application/json' }))) return; } catch (e) {}
+      fetch('/api/track', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: data }).catch(function () {});
+    }
+    send({ t: 'view', id: visitId, sid: visitorId(), path: location.pathname, ref: document.referrer || '', q: q, lang: LANG, tz: tz });
+    function tick() { if (!document.hidden) active += (Date.now() - lastTick) / 1000; lastTick = Date.now(); }
+    setInterval(function () { tick(); if (!document.hidden) send({ t: 'ping', id: visitId, dur: Math.round(active) }); }, 15000);
+    document.addEventListener('visibilitychange', function () { tick(); if (document.hidden) send({ t: 'ping', id: visitId, dur: Math.round(active) }); });
+    window.addEventListener('pagehide', function () { tick(); send({ t: 'ping', id: visitId, dur: Math.round(active) }); });
   }
 
   /* ---------- enquiry form: saved to admin panel + emailed ---------- */
