@@ -1,903 +1,214 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="pt-PT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevEase — Next-Gen App, Web, AI & Digital Growth</title>
-    
-    <!-- 1. Instant Rendering CSS (Zero Delay / Zero Black-Screen First Load) -->
-    <style>
-        html, body {
-            background-color: #030712 !important;
-            color: #F3F4F6;
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-            overflow-x: hidden;
-        }
-        ::selection {
-            background: #8B5CF6;
-            color: #FFFFFF;
-        }
-    </style>
-
-    <!-- Tailwind CSS Pre-Compiled CDN -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
-    
-    <!-- DevEase Brand Logo Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23030712'/><path d='M25 25 L50 75 L75 25' stroke='%233B82F6' stroke-width='12' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M40 45 L75 45' stroke='%238B5CF6' stroke-width='10' fill='none' stroke-linecap='round'/></svg>">
-
-    <!-- Font Awesome Pro Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        .font-tech { font-family: 'Space Grotesk', sans-serif; }
-        
-        /* Ultra High-Tech Glow Effects */
-        .cyber-text {
-            background: linear-gradient(135deg, #60A5FA 0%, #C084FC 35%, #34D399 70%, #38BDF8 100%);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: cyberGlow 8s ease infinite;
-        }
-        @keyframes cyberGlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
-        }
-
-        .glass-card-3d {
-            background: rgba(17, 24, 39, 0.55);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            overflow: hidden;
-        }
-        .glass-card-3d::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
-            transition: 0.6s;
-        }
-        .glass-card-3d:hover::before {
-            left: 100%;
-        }
-        .glass-card-3d:hover {
-            transform: translateY(-8px) scale(1.02);
-            border-color: rgba(139, 92, 246, 0.6);
-            box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.35), 0 0 30px 0 rgba(59, 130, 246, 0.25);
-        }
-
-        /* Scanline Animation */
-        .scanline {
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.9), transparent);
-            position: absolute;
-            top: 0;
-            animation: scanAnim 4s linear infinite;
-        }
-        @keyframes scanAnim {
-            0% { top: 0%; }
-            100% { top: 100%; }
-        }
-
-        /* =========================================
-           CONTACT FORM VISIBILITY FIX
-           ========================================= */
-        .contact-input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 16px 20px;
-            background: #ffffff !important;
-            color: #111827 !important;
-            border: 1px solid #d1d5db !important;
-            border-radius: 14px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-        }
-
-        .contact-input::selection {
-            background: #7c3aed;
-            color: #ffffff;
-        }
-
-        .contact-input::placeholder {
-            color: #9ca3af !important;
-            opacity: 1;
-        }
-
-        .contact-input:focus {
-            border-color: #8b5cf6 !important;
-            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18), 0 10px 30px rgba(0, 0, 0, 0.15);
-            transform: translateY(-1px);
-        }
-
-        .contact-select {
-            cursor: pointer;
-            appearance: auto;
-        }
-
-        .contact-select option {
-            background: #ffffff !important;
-            color: #111827 !important;
-        }
-
-        .contact-textarea {
-            min-height: 140px;
-            resize: vertical;
-            line-height: 1.6;
-        }
-
-        .contact-input:-webkit-autofill,
-        .contact-input:-webkit-autofill:hover,
-        .contact-input:-webkit-autofill:focus {
-            -webkit-text-fill-color: #111827 !important;
-            box-shadow: 0 0 0 1000px #ffffff inset !important;
-        }
-
-        @media (max-width: 640px) {
-            .contact-input {
-                padding: 15px 16px;
-                font-size: 14px;
-            }
-        }
-
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevEase Innovations | Criação de Sites, Apps e Automação com IA em Portugal</title>
+<meta name="description" content="Criação de websites, lojas online, apps Android e automação com IA (n8n, chatbots WhatsApp) para PME em Portugal. Sites bilingues PT/EN, preço fixo e demonstração grátis.">
+<meta name="keywords" content="criação de sites, criação de websites Portugal, desenvolvimento web, loja online, apps Android, automação com IA, chatbot WhatsApp para empresas, n8n Portugal, SEO local, agência digital PME">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://devease-innovations.vercel.app/">
+<link rel="alternate" hreflang="pt-PT" href="https://devease-innovations.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://devease-innovations.vercel.app/en">
+<link rel="alternate" hreflang="x-default" href="https://devease-innovations.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevEase Innovations">
+<meta property="og:title" content="DevEase Innovations | Criação de Sites, Apps e Automação com IA em Portugal">
+<meta property="og:description" content="Criação de websites, lojas online, apps Android e automação com IA (n8n, chatbots WhatsApp) para PME em Portugal. Sites bilingues PT/EN, preço fixo e demonstração grátis.">
+<meta property="og:url" content="https://devease-innovations.vercel.app/">
+<meta property="og:image" content="https://devease-innovations.vercel.app/assets/img/og.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B2554">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://devease-innovations.vercel.app/#org", "name": "DevEase Innovations", "url": "https://devease-innovations.vercel.app", "logo": "https://devease-innovations.vercel.app/assets/img/favicon.svg", "image": "https://devease-innovations.vercel.app/assets/img/og.png", "email": "deveaseinnovations@gmail.com", "telephone": "+44 7394 499329", "foundingDate": "2024", "description": "Web design, online stores, Android apps and AI automation (n8n, AI agents, WhatsApp chatbots) for small and medium businesses in Portugal, the UK and Europe.", "areaServed": [{"@type": "Country", "name": "Portugal"}, {"@type": "Country", "name": "United Kingdom"}, {"@type": "Place", "name": "Europe"}], "knowsLanguage": ["pt-PT", "en"], "priceRange": "€€", "sameAs": ["https://www.instagram.com/deveaseinnovations/"], "contactPoint": [{"@type": "ContactPoint", "telephone": "+44 7394 499329", "email": "deveaseinnovations@gmail.com", "contactType": "sales", "availableLanguage": ["Portuguese", "English"]}], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Website design"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Online store development"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Android app development"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Web app and admin dashboard development"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Local SEO"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI workflow automation with n8n"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI chatbots and agents"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "API and webhook integration"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa um website ou uma automação?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do âmbito. Depois da consultoria grátis enviamos um orçamento com preço fixo em euros, sem surpresas."}}, {"@type": "Question", "name": "Quanto tempo demora?", "acceptedAnswer": {"@type": "Answer", "text": "Uma landing page fica pronta em cerca de 1–2 semanas; um site de 5 páginas com blog em 2–4 semanas. Automações simples, em poucos dias."}}, {"@type": "Question", "name": "Posso falar convosco em português?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Pode escrever-nos em português ou em inglês, pelo formulário, email ou WhatsApp."}}, {"@type": "Question", "name": "Substituem o meu software de faturação certificado?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O seu software certificado pela AT continua a emitir as faturas. Nós ligamos a loja, o CRM ou as folhas a ele, quando o software tem API. Confirme sempre as obrigações fiscais com o seu contabilista."}}, {"@type": "Question", "name": "Garantem o primeiro lugar no Google?", "acceptedAnswer": {"@type": "Answer", "text": "Não, e ninguém sério o garante. Fazemos um SEO técnico e local bem feito, que dá ao seu site as melhores condições para aparecer."}}, {"@type": "Question", "name": "O que acontece depois do lançamento?", "acceptedAnswer": {"@type": "Answer", "text": "Oferecemos manutenção mensal: atualizações, cópias de segurança, pequenas alterações e monitorização das automações."}}]}</script>
 </head>
-<body class="antialiased bg-gray-950 text-gray-100 min-h-screen flex flex-col relative selection:bg-purple-600 selection:text-white">
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<div class="topbar"><div class="wrap">
+  <span class="tb-hide">Resposta em 24h úteis · Português e inglês</span>
+  <div class="tb-links">
+    <a href="https://wa.me/447394499329?text=Ol%C3%A1%20DevEase%2C%20gostaria%20de%20marcar%20a%20demonstra%C3%A7%C3%A3o%20e%20consultoria%20gr%C3%A1tis." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>+44 7394 499329</a>
+    <a href="mailto:deveaseinnovations@gmail.com" class="tb-hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>deveaseinnovations@gmail.com</a>
+  </div>
+</div></div>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/" aria-label="DevEase Innovations">
+    <span class="brand-tile tile-a"></span>
+    <span class="brand-name">DevEase<small>Innovations</small></span>
+  </a>
+  <nav class="nav" id="site-nav" aria-label="Principal"><a href="/" aria-current="page">Início</a><a href="/servicos">Serviços</a><a href="/trabalhos">Trabalhos</a><a href="/sobre">Sobre nós</a><a href="/blog">Blog</a><a href="/contacto">Contacto</a></nav>
+  <div class="header-actions">
+    <div class="lang" aria-label="Language"><span>PT</span><a href="/en" hreflang="en" lang="en">EN</a></div>
+    <a class="btn btn-yellow" href="/contacto">Demonstração grátis</a>
+    <button class="menu-btn" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
 
-    <!-- Prominent Interactive 3D Cyber Mesh Canvas -->
-    <canvas id="cyber-canvas" class="fixed inset-0 pointer-events-auto z-0 opacity-85"></canvas>
-
-    <!-- Ambient Glow Background Spheres -->
-    <div class="fixed top-1/4 left-1/4 w-[500px] h-[500px] bg-blue-600/20 rounded-full filter blur-[140px] pointer-events-none animate-pulse"></div>
-    <div class="fixed bottom-1/4 right-1/4 w-[500px] h-[500px] bg-purple-600/20 rounded-full filter blur-[140px] pointer-events-none animate-pulse" style="animation-delay: 2s;"></div>
-
-    <!-- Navigation Header -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-gray-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                
-                <!-- Logo -->
-                <a href="#" class="flex items-center gap-3.5 group">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-purple-600 to-cyan-400 p-0.5 shadow-lg shadow-purple-500/30 group-hover:shadow-purple-500/50 transition-all duration-300">
-                        <div class="w-full h-full bg-gray-950 rounded-[14px] flex items-center justify-center font-black text-white text-xl group-hover:bg-transparent transition-all">
-                            D
-                        </div>
-                    </div>
-                    <span class="text-2xl font-black tracking-tight text-white font-tech leading-none">Dev<span class="cyber-text">Ease</span></span>
-                </a>
-
-                <!-- Navigation Links -->
-                <nav class="hidden md:flex items-center space-x-9 text-xs font-bold uppercase tracking-widest text-gray-300 font-tech">
-                    <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
-                    <a href="#why-devease" class="hover:text-cyan-400 transition-colors">Why Us</a>
-                    <a href="#services" class="hover:text-cyan-400 transition-colors">Services</a>
-                    <a href="#portfolio" class="hover:text-cyan-400 transition-colors">Portfolios</a>
-                    <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
-                </nav>
-
-                <!-- Action Button -->
-                <div class="hidden md:flex items-center">
-                    <a href="https://wa.me/923394022496?text=Hi%20DevEase,%20I%20would%20like%20to%20discuss%20a%20project!" target="_blank" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-black uppercase tracking-widest font-tech shadow-xl shadow-emerald-950/50 hover:scale-105 transition-all flex items-center gap-2 border border-emerald-400/30">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>Start Project</span>
-                    </a>
-                </div>
-
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white p-2 rounded-xl glass-panel focus:outline-none">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-gray-800/80 px-5 pt-4 pb-8 space-y-3 font-tech">
-            <a href="#about" class="mobile-link block text-gray-300 hover:text-cyan-400 py-2.5 px-3 rounded-xl hover:bg-gray-800/50 text-xs font-bold uppercase">About</a>
-            <a href="#why-devease" class="mobile-link block text-gray-300 hover:text-cyan-400 py-2.5 px-3 rounded-xl hover:bg-gray-800/50 text-xs font-bold uppercase">Why Us</a>
-            <a href="#services" class="mobile-link block text-gray-300 hover:text-cyan-400 py-2.5 px-3 rounded-xl hover:bg-gray-800/50 text-xs font-bold uppercase">Services</a>
-            <a href="#portfolio" class="mobile-link block text-gray-300 hover:text-cyan-400 py-2.5 px-3 rounded-xl hover:bg-gray-800/50 text-xs font-bold uppercase">Portfolios</a>
-            <a href="#contact" class="mobile-link block text-gray-300 hover:text-cyan-400 py-2.5 px-3 rounded-xl hover:bg-gray-800/50 text-xs font-bold uppercase">Contact</a>
-            <a href="https://wa.me/923394022496?text=Hi%20DevEase!" target="_blank" class="mobile-link flex items-center justify-center gap-2 py-4 rounded-xl bg-emerald-600 text-white font-bold text-xs uppercase tracking-widest shadow-md">
-                <i class="fa-brands fa-whatsapp text-lg"></i>
-                <span>Get Started on WhatsApp</span>
-            </a>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section id="about" class="pt-36 pb-20 sm:pt-48 sm:pb-32 lg:pt-56 lg:pb-36 relative z-10 flex-grow flex items-center">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
-            
-            <!-- Tech Badge -->
-            <div class="inline-flex items-center gap-3 px-6 py-2.5 rounded-full glass-panel border border-purple-500/30 text-xs font-black uppercase tracking-widest text-purple-300 mb-8 font-tech shadow-2xl">
-                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
-                <span>Next-Gen Mobile App, Web & AI Platforms</span>
-            </div>
-
-            <!-- Title -->
-            <h1 class="text-4xl sm:text-7xl lg:text-8xl font-black text-white tracking-tight leading-none max-w-6xl mx-auto mb-8 font-tech">
-                BUILD THE FUTURE OF <br class="hidden sm:inline">
-                <span class="cyber-text">DIGITAL EXPERIENCE</span>
-            </h1>
-
-            <p class="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto mb-12 leading-relaxed font-normal">
-                We architect high-performance Flutter & React Native apps, lightning-fast web applications, autonomous Gemini AI workflows, and targeted growth channels.
-            </p>
-
-            <!-- Actions -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-5 max-w-md mx-auto sm:max-w-none font-tech">
-                <a href="https://wa.me/923394022496?text=Hi%20DevEase,%20I%20want%20to%20start%20a%20project!" target="_blank" class="w-full sm:w-auto px-9 py-5 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black text-xs uppercase tracking-widest shadow-2xl shadow-emerald-950/60 hover:scale-105 transition-all flex items-center justify-center gap-3 border border-emerald-400/40">
-                    <i class="fa-brands fa-whatsapp text-xl"></i>
-                    <span>Connect on WhatsApp</span>
-                </a>
-                <a href="#portfolio" class="w-full sm:w-auto px-9 py-5 rounded-2xl glass-panel text-white font-black text-xs uppercase tracking-widest hover:bg-gray-800/80 transition-all flex items-center justify-center gap-3 border border-gray-700/80 shadow-2xl">
-                    <i class="fa-solid fa-cube text-purple-400"></i>
-                    <span>View Portfolios</span>
-                </a>
-            </div>
-
-            <!-- Futuristic Metrics Console -->
-            <div class="mt-20 sm:mt-28 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto font-tech">
-                <div class="glass-card-3d p-5 sm:p-6 rounded-2xl text-left border-t-2 border-t-blue-500">
-                    <p class="text-[10px] text-blue-400 font-bold uppercase tracking-widest">SPEED LATENCY</p>
-                    <p class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mt-2">0.02<span class="text-xs text-blue-400 font-normal">s</span></p>
-                    <p class="text-xs text-gray-400 mt-1">Instant Render Optimization</p>
-                </div>
-                <div class="glass-card-3d p-5 sm:p-6 rounded-2xl text-left border-t-2 border-t-purple-500">
-                    <p class="text-[10px] text-purple-400 font-bold uppercase tracking-widest">COMPILATION</p>
-                    <p class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mt-2">Cross-Platform</p>
-                    <p class="text-xs text-gray-400 mt-1">iOS, Android & Web Unified</p>
-                </div>
-                <div class="glass-card-3d p-5 sm:p-6 rounded-2xl text-left border-t-2 border-t-cyan-500 overflow-hidden">
-                    <p class="text-[10px] text-cyan-400 font-bold uppercase tracking-widest">AI INTEGRATION</p>
-                    <p class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mt-2 tracking-tight">Autonomous</p>
-                    <p class="text-xs text-gray-400 mt-1">LLMs & Gemini REST Pipelines</p>
-                </div>
-                <div class="glass-card-3d p-5 sm:p-6 rounded-2xl text-left border-t-2 border-t-emerald-500">
-                    <p class="text-[10px] text-emerald-400 font-bold uppercase tracking-widest">ENGINEERING</p>
-                    <p class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mt-2">100% Direct</p>
-                    <p class="text-xs text-gray-400 mt-1">Direct Developer Access</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why DevEase Section -->
-    <section id="why-devease" class="py-24 sm:py-36 relative z-10 bg-gray-950/80 border-t border-gray-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-20 font-tech">
-                <h2 class="text-xs font-black uppercase tracking-widest text-cyan-400 mb-3">EXCELLENCE IN CODE</h2>
-                <p class="text-3xl sm:text-5xl font-black text-white tracking-tight">WHY DEVEASE?</p>
-                <p class="text-gray-400 mt-4 text-sm sm:text-base font-sans">We fuse high-speed modern frameworks with modern AI security and direct communications.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Feature 1 (Icon Fixed to fa-bolt-lightning) -->
-                <div class="glass-card-3d p-8 rounded-3xl relative">
-                    <div class="scanline"></div>
-                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-2xl mb-8">
-                        <i class="fa-solid fa-bolt-lightning"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-white mb-4 font-tech">High-Speed Performance</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed font-sans">Rapid development cycles backed by clean modular code structure, delivering zero-lag apps and websites.</p>
-                </div>
-
-                <!-- Feature 2 -->
-                <div class="glass-card-3d p-8 rounded-3xl relative">
-                    <div class="scanline"></div>
-                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-2xl mb-8">
-                        <i class="fa-solid fa-microchip"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-white mb-4 font-tech">AI Workflows Native</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed font-sans">Custom Gemini API integrations, Stability AI image generators, and automated workflow pipelines.</p>
-                </div>
-
-                <!-- Feature 3 -->
-                <div class="glass-card-3d p-8 rounded-3xl relative">
-                    <div class="scanline"></div>
-                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl mb-8">
-                        <i class="fa-solid fa-headset"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-white mb-4 font-tech">Direct Developer Contact</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed font-sans">Talk directly to software engineers on WhatsApp or email. Zero communication delays.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="py-24 sm:py-36 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-20 font-tech">
-                <h2 class="text-xs font-black uppercase tracking-widest text-blue-400 mb-3">OUR CORE CAPABILITIES</h2>
-                <p class="text-3xl sm:text-5xl font-black text-white tracking-tight">ENGINEERING SOLUTIONS</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                
-                <!-- App Dev -->
-                <div class="glass-card-3d p-8 rounded-3xl flex flex-col justify-between group">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-3xl mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-mobile-screen-button"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-3 font-tech">App Development</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-8 font-sans">iOS & Android mobile solutions built with Flutter & React Native for native 60fps performance.</p>
-                    </div>
-                    <a href="#contact" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-blue-400 font-tech group-hover:translate-x-2 transition-transform">
-                        <span>Deploy App Project</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- Web Dev -->
-                <div class="glass-card-3d p-8 rounded-3xl flex flex-col justify-between group">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-3xl mb-8 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-code"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-3 font-tech">Web Engineering</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-8 font-sans">Ultra-fast web apps engineered with modern HTML5, Tailwind CSS, JavaScript and Vercel routing.</p>
-                    </div>
-                    <a href="#contact" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-purple-400 font-tech group-hover:translate-x-2 transition-transform">
-                        <span>Launch Web Platform</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- AI Automation -->
-                <div class="glass-card-3d p-8 rounded-3xl flex flex-col justify-between group">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-3xl mb-8 group-hover:bg-cyan-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-robot"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-3 font-tech">AI Workflows</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-8 font-sans">Automate tasks using Google Gemini AI models, voice assistants, and custom backend scripts.</p>
-                    </div>
-                    <a href="#contact" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-cyan-400 font-tech group-hover:translate-x-2 transition-transform">
-                        <span>Build AI Agent</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- Digital Marketing -->
-                <div class="glass-card-3d p-8 rounded-3xl flex flex-col justify-between group">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400 text-3xl mb-8 group-hover:bg-pink-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-chart-pie"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-3 font-tech">Meta Ad Growth</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-8 font-sans">High-converting Meta (Facebook/Instagram) ad campaigns with automated ROI tracking analytics.</p>
-                    </div>
-                    <a href="#contact" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-pink-400 font-tech group-hover:translate-x-2 transition-transform">
-                        <span>Scale Growth</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-24 sm:py-36 relative z-10 bg-gray-950/80 border-y border-gray-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-20 font-tech">
-                <h2 class="text-xs font-black uppercase tracking-widest text-purple-400 mb-3">PORTFOLIO CONSOLE</h2>
-                <p class="text-3xl sm:text-5xl font-black text-white tracking-tight">FEATURED PROJECTS</p>
-                <p class="text-gray-400 mt-4 text-sm sm:text-base font-sans">Click on any portfolio category to launch the interactive live component preview modal!</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Portfolio Card 1 -->
-                <div onclick="openPortfolioModal('apps')" class="glass-card-3d rounded-3xl overflow-hidden cursor-pointer group flex flex-col">
-                    <div class="h-60 bg-gradient-to-br from-blue-950/80 via-gray-900 to-gray-950 flex items-center justify-center relative border-b border-gray-800/80 p-6">
-                        <i class="fa-solid fa-mobile-screen-button text-7xl text-blue-400 group-hover:scale-110 transition-transform duration-300"></i>
-                        <span class="absolute top-4 right-4 text-[10px] font-black uppercase tracking-widest px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full border border-blue-500/30 font-tech">MOBILE APPS</span>
-                    </div>
-                    <div class="p-8 flex-grow flex flex-col justify-between">
-                        <div>
-                            <h4 class="text-2xl font-bold text-white mb-2 font-tech group-hover:text-blue-400 transition-colors">Mobile App Suite</h4>
-                            <p class="text-gray-400 text-sm leading-relaxed font-sans">HealthFitness Step Tracker, Cloudinary Novel Reader, and App Blocker system interfaces.</p>
-                        </div>
-                        <div class="flex items-center justify-between pt-6 border-t border-gray-800/80 mt-6 font-tech">
-                            <span class="text-xs text-blue-400 font-bold uppercase tracking-widest">Launch UI Preview</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-blue-400"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Portfolio Card 2 -->
-                <div onclick="openPortfolioModal('ai')" class="glass-card-3d rounded-3xl overflow-hidden cursor-pointer group flex flex-col">
-                    <div class="h-60 bg-gradient-to-br from-purple-950/80 via-gray-900 to-gray-950 flex items-center justify-center relative border-b border-gray-800/80 p-6">
-                        <i class="fa-solid fa-laptop-code text-7xl text-purple-400 group-hover:scale-110 transition-transform duration-300"></i>
-                        <span class="absolute top-4 right-4 text-[10px] font-black uppercase tracking-widest px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full border border-purple-500/30 font-tech">WEB & AI UI</span>
-                    </div>
-                    <div class="p-8 flex-grow flex flex-col justify-between">
-                        <div>
-                            <h4 class="text-2xl font-bold text-white mb-2 font-tech group-hover:text-purple-400 transition-colors">Web & AI Architectures</h4>
-                            <p class="text-gray-400 text-sm leading-relaxed font-sans">Mustafa Impex Business Portal, AI Room Designer & Gemini Voice Assistant UI.</p>
-                        </div>
-                        <div class="flex items-center justify-between pt-6 border-t border-gray-800/80 mt-6 font-tech">
-                            <span class="text-xs text-purple-400 font-bold uppercase tracking-widest">Launch Web/AI Console</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-purple-400"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Portfolio Card 3 -->
-                <div onclick="openPortfolioModal('marketing')" class="glass-card-3d rounded-3xl overflow-hidden cursor-pointer group flex flex-col md:col-span-2 lg:col-span-1">
-                    <div class="h-60 bg-gradient-to-br from-cyan-950/80 via-gray-900 to-gray-950 flex items-center justify-center relative border-b border-gray-800/80 p-6">
-                        <i class="fa-solid fa-chart-line text-7xl text-cyan-400 group-hover:scale-110 transition-transform duration-300"></i>
-                        <span class="absolute top-4 right-4 text-[10px] font-black uppercase tracking-widest px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-full border border-cyan-500/30 font-tech">GROWTH METRICS</span>
-                    </div>
-                    <div class="p-8 flex-grow flex flex-col justify-between">
-                        <div>
-                            <h4 class="text-2xl font-bold text-white mb-2 font-tech group-hover:text-cyan-400 transition-colors">Marketing Dashboards</h4>
-                            <p class="text-gray-400 text-sm leading-relaxed font-sans">Real-time Meta ad ROAS dashboards, campaign conversion funnels, and analytics metrics.</p>
-                        </div>
-                        <div class="flex items-center justify-between pt-6 border-t border-gray-800/80 mt-6 font-tech">
-                            <span class="text-xs text-cyan-400 font-bold uppercase tracking-widest">Launch Analytics</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-cyan-400"></i>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Interactive Portfolio Modal -->
-    <div id="portfolio-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-6">
-        <div class="glass-panel w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border border-gray-700 p-6 sm:p-10 relative shadow-2xl">
-            <button onclick="closePortfolioModal()" aria-label="Close modal" class="absolute top-5 right-5 z-20 w-12 h-12 rounded-full bg-gray-800/80 text-gray-300 hover:text-white hover:bg-gray-700 flex items-center justify-center text-xl transition-all">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div id="modal-content"></div>
-        </div>
+<section class="hero on-dark"><div class="wrap">
+  <div>
+    <div class="pill"><b>Grátis</b>Demonstração + consultoria de 30 min</div>
+    <h1>Tecnologia que <span class="hl">trabalha</span> pelo seu negócio.</h1>
+    <p class="lead">Criamos websites, lojas online e apps, e automatizamos o trabalho repetitivo com inteligência artificial. Para PME em Portugal que querem vender mais e perder menos tempo.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-yellow" href="/contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Quero a demonstração grátis</a>
+      <a class="btn btn-ghost" href="/servicos">Ver serviços</a>
     </div>
+    <div class="hero-meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10h10M4 14h10"/></svg>Preço fixo em euros</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Resposta em 24h úteis</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 8M13 21l4-10 4 10M14.5 17.5h5"/></svg>Português e inglês</span>
+    </div>
+  </div>
+  <div class="mosaic" aria-hidden="true">
+    <div class="t tile-a"></div>
+    <div class="t shot"><img src="/assets/img/work/n8n-telegram-workflow.webp" alt=""><span class="tag">n8n · real</span></div>
+    <div class="t card yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 8M13 21l4-10 4 10M14.5 17.5h5"/></svg><div><div class="big">PT·EN</div><small>Sites bilingues</small></div></div>
+    <div class="t card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M2 13v3M22 13v3"/><circle cx="12" cy="3" r="1"/></svg><div><div class="big">IA</div><small>Assistentes 24/7</small></div></div>
+    <div class="t tile-b"></div>
+    <div class="t shot"><img src="/assets/img/work/n8n-client-onboarding-workflow.webp" alt=""><span class="tag">Agentes IA</span></div>
+    <div class="t card terra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h9l4 4V21l-2.5-1.5L14 21l-2.5-1.5L9 21l-2.5-1.5L4 21V4.5a2 2 0 0 1 2-2z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg><div><div class="big">SAF-T</div><small>Faturação ligada</small></div></div>
+    <div class="t tile-c"></div>
+    <div class="t card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><div><div class="big">MB WAY</div><small>Lojas online</small></div></div>
+    <div class="float">Demonstração grátis<small>30 min · sem compromisso</small></div>
+  </div>
+</div></section>
+<div class="band" aria-hidden="true"><div class="band-track"><span>Websites</span><span>Lojas online</span><span>Apps Android</span><span>Automação n8n</span><span>Chatbots de IA</span><span>SEO local</span><span>Painéis de gestão</span><span>Integrações API</span><span>Português + English</span><span>Websites</span><span>Lojas online</span><span>Apps Android</span><span>Automação n8n</span><span>Chatbots de IA</span><span>SEO local</span><span>Painéis de gestão</span><span>Integrações API</span><span>Português + English</span></div></div>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-24 sm:py-36 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-                
-                <div class="lg:col-span-5 space-y-8">
-                    <div class="font-tech">
-                        <h2 class="text-xs font-black uppercase tracking-widest text-blue-400 mb-3">GET IN TOUCH</h2>
-                        <p class="text-3xl sm:text-5xl font-black text-white">READY TO LAUNCH?</p>
-                        <p class="text-gray-400 text-sm mt-4 font-sans leading-relaxed">Connect directly with developers to build your next-generation application or website.</p>
-                    </div>
+<section class="section"><div class="wrap">
+  <div class="section-head rv">
+    <span class="eyebrow">Feito para Portugal</span>
+    <h2>Os problemas que as empresas portuguesas <em class="hl">enfrentam</em>, resolvidos.</h2>
+    <p class="lead">Os números mostram onde as PME em Portugal estão a perder clientes e tempo. É exatamente aí que trabalhamos.</p>
+  </div>
+  <div class="grid g3"><article class="card prob rv">
+  <div class="stat">37%</div><h3>das empresas ainda não têm website</h3><p>Em 2025, só 62,9% das empresas em Portugal tinham website próprio.</p>
+  <div class="fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Website rápido, bilingue e preparado para o Google.</span></div>
+</article><article class="card prob rv">
+  <div class="stat">16%</div><h3>têm um canal de vendas online</h3><p>A maioria está presente online, mas poucas vendem online de facto.</p>
+  <div class="fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Lojas online com cartão, MB WAY e Multibanco.</span></div>
+</article><article class="card prob rv">
+  <div class="stat">11,5%</div><h3>usam IA (média UE: 20%)</h3><p>Portugal está atrás da Europa na adoção de inteligência artificial nas empresas.</p>
+  <div class="fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Assistentes de IA que respondem e tratam pedidos.</span></div>
+</article><article class="card prob rv">
+  <div class="stat">34%</div><h3>usam serviços cloud (UE: 47%)</h3><p>Muitas equipas ainda gerem stock, clientes e pedidos em Excel e papel.</p>
+  <div class="fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Painéis web e apps à medida, acessíveis em qualquer lado.</span></div>
+</article><article class="card prob rv">
+  <div class="stat">Dia 5</div><h3>prazo mensal do SAF-T de faturação</h3><p>Software certificado, ATCUD, QR code e SAF-T mensal geram muito trabalho manual.</p>
+  <div class="fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Ligamos a sua loja ou CRM ao seu software certificado.</span></div>
+</article><article class="card prob rv">
+  <div class="stat">70%</div><h3>das PME dizem que não se digitalizam sozinhas</h3><p>Falta de competências digitais e de tempo são os maiores travões.</p>
+  <div class="fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Uma equipa técnica externa, sem contratar ninguém.</span></div>
+</article></div>
+  <p class="sources">Fontes: INE 2025 (via <a href="https://dinheirovivo.dn.pt/empresas/nmero-de-empresas-portuguesas-que-usam-ia-sobe-para-11-face-a-2024" rel="nofollow noopener" target="_blank">Dinheiro Vivo</a>); <a href="https://hrportugal.sapo.pt/maioria-das-empresas-em-portugal-tem-presenca-online-mas-menos-de-duas-em-cada-10-tem-canal-de-vendas-digital/" rel="nofollow noopener" target="_blank">HR Portugal</a>; Comissão Europeia, <a href="https://data.consilium.europa.eu/doc/document/ST-10476-2026-ADD-51/en/pdf" rel="nofollow noopener" target="_blank">Digital Decade 2026 – Portugal</a>; <a href="https://info.portaldasfinancas.gov.pt/en/tax-information/doing-business/invoicing-and-accounting-systems/Pages/default.aspx" rel="nofollow noopener" target="_blank">Portal das Finanças</a>; <a href="https://www.theportugalnews.com/news/2025-08-30/ai-and-automation/605267" rel="nofollow noopener" target="_blank">The Portugal News</a>.</p>
+</div></section>
 
-                    <div class="space-y-4 pt-2">
-                        <a href="https://wa.me/923394022496?text=Hi%20DevEase!" target="_blank" class="glass-card-3d p-6 rounded-2xl flex items-center gap-5 border border-gray-800/80 hover:border-emerald-500/50 block">
-                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl shrink-0">
-                                <i class="fa-brands fa-whatsapp"></i>
-                            </div>
-                            <div>
-                                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest font-tech">WhatsApp Direct</p>
-                                <p class="text-lg text-white font-black font-tech">03394022496</p>
-                            </div>
-                        </a>
+<section class="section" style="background:var(--linen)"><div class="wrap">
+  <div class="section-head rv">
+    <span class="eyebrow">Serviços</span>
+    <h2>Duas equipas, <em class="hl">um parceiro</em>.</h2>
+    <p class="lead">Uma equipa constrói a sua presença digital. A outra põe a inteligência artificial a trabalhar nos bastidores.</p>
+  </div>
+  <div class="tracks">
+    <div class="track build rv"><span class="k">Construir</span><h3>Websites, lojas e apps</h3><p>Tudo o que o cliente vê: rápido, bilingue e pronto para o Google.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Websites e landing pages<small>Sites rápidos, bonitos e bilingues (PT/EN) que transformam visitas em contactos.</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Lojas online<small>Lojas Shopify ou WooCommerce prontas a vender em Portugal e na Europa.</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Apps Android<small>Apps Android feitas em Flutter, publicadas na Google Play.</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Web apps e painéis de gestão<small>Substitua folhas de Excel por um painel web com logins por perfil.</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>SEO local e Google Business Profile<small>Bases sólidas para ser encontrado no Google e no mapa, sem promessas falsas.</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Auditoria e redesign de websites<small>Site antigo, lento ou com erros? Analisamos e corrigimos.</small></span></li></ul><a class="btn btn-yellow" href="/servicos#construir">Ver detalhes</a></div>
+    <div class="track auto rv"><span class="k">Automatizar</span><h3>IA e automação</h3><p>Tudo o que a sua equipa faz à mão e um sistema pode fazer por ela.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Automação de processos com n8n<small>Ligamos as suas ferramentas para que os dados circulem sozinhos.</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Agentes e chatbots de IA<small>Assistentes que respondem a clientes no WhatsApp, Telegram ou no site.</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Gestão de leads e seguimento<small>Nenhum pedido de orçamento fica esquecido.</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Ligação à faturação certificada<small>A loja ou o CRM cria faturas no seu software certificado (via API).</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Integrações API e webhooks<small>Ligamos sistemas que “não falam” entre si.</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Assistentes com base de conhecimento<small>Os seus documentos transformados num assistente que responde com fontes.</small></span></li></ul><a class="btn btn-yellow" href="/servicos#automatizar">Ver detalhes</a></div>
+  </div>
+</div></section>
 
-                        <div class="glass-card-3d p-6 rounded-2xl flex items-center gap-5 border border-gray-800/80">
-                            <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl shrink-0">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <div class="overflow-hidden">
-                                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest font-tech">Email Contact</p>
-                                <a href="mailto:mustafaimpex23@gmail.com" class="text-base text-white font-bold truncate block">mustafaimpex23@gmail.com</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<section class="section"><div class="wrap">
+  <div class="section-head rv">
+    <span class="eyebrow">Trabalho real</span>
+    <h2>Capturas reais, <em class="hl">não maquetes</em>.</h2>
+    <p class="lead">Estudos de caso de automações com IA que construímos no n8n, com a captura original de cada fluxo.</p>
+  </div>
+  <div class="grid g3">
+    <a class="shot rv " href="/assets/img/work/case-speed-to-lead.webp" data-zoom="/assets/img/work/case-speed-to-lead.webp" data-alt="Automação “Speed-to-Lead”">
+  <div class="frame wf"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/img/work/case-speed-to-lead.webp" alt="Automação “Speed-to-Lead”" loading="lazy" decoding="async"></div>
+  <div class="meta"><span class="real">Captura real</span><h3>Automação “Speed-to-Lead”</h3><p>Capta leads de um formulário ou webhook do site, sincroniza com o HubSpot sem duplicados, confirma por email, alerta a equipa no Slack por prioridade e faz um seguimento só quando é preciso.</p><div class="chips"><span class="chip">n8n</span><span class="chip">HubSpot</span><span class="chip">Gmail</span><span class="chip">Slack</span><span class="chip">Google Sheets</span><span class="chip">Webhooks</span></div></div>
+</a>
+      <a class="shot rv " href="/assets/img/work/case-telegram-ai-assistant.webp" data-zoom="/assets/img/work/case-telegram-ai-assistant.webp" data-alt="Assistente de IA multimodal no Telegram">
+  <div class="frame wf"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/img/work/case-telegram-ai-assistant.webp" alt="Assistente de IA multimodal no Telegram" loading="lazy" decoding="async"></div>
+  <div class="meta"><span class="real">Captura real</span><h3>Assistente de IA multimodal no Telegram</h3><p>Recebe texto e voz, responde com um agente Gemini com memória, pesquisa web e base de conhecimento da loja, e devolve texto, áudio ou imagem.</p><div class="chips"><span class="chip">n8n</span><span class="chip">Telegram</span><span class="chip">Google Gemini</span><span class="chip">Qdrant</span><span class="chip">SerpApi</span><span class="chip">ElevenLabs</span></div></div>
+</a>
+      <a class="shot rv " href="/assets/img/work/case-slack-ai-knowledge-assistant.webp" data-zoom="/assets/img/work/case-slack-ai-knowledge-assistant.webp" data-alt="Assistente de conhecimento no Slack">
+  <div class="frame wf"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/img/work/case-slack-ai-knowledge-assistant.webp" alt="Assistente de conhecimento no Slack" loading="lazy" decoding="async"></div>
+  <div class="meta"><span class="real">Captura real</span><h3>Assistente de conhecimento no Slack</h3><p>Ouve o Slack e responde com um agente Gemini que guarda o contexto da conversa e pesquisa numa base de conhecimento Pinecone.</p><div class="chips"><span class="chip">n8n</span><span class="chip">Slack</span><span class="chip">Google Gemini</span><span class="chip">Pinecone</span><span class="chip">Ollama</span></div></div>
+</a>
+  </div>
+  <p style="margin-top:30px"><a class="btn btn-ghost" href="/trabalhos">Ver todos os trabalhos</a></p>
+</div></section>
 
-                <!-- Form -->
-                <div class="lg:col-span-7">
-                    <div class="glass-card-3d p-8 sm:p-10 rounded-3xl border border-gray-800">
-                        <h3 class="text-2xl font-black text-white mb-8 font-tech">SEND DIRECT MESSAGE</h3>
+<section class="section dark on-dark"><div class="wrap">
+  <div class="section-head rv"><span class="eyebrow">Como trabalhamos</span>
+  <h2>Simples, claro e <em class="hl">sem surpresas</em>.</h2></div>
+  <div class="steps">
+    <div class="step free rv"><h3>Demonstração + consultoria grátis</h3><p>30 minutos para perceber o negócio e mostrar o que é possível.</p></div>
+    <div class="step rv"><h3>Plano e preço fixo</h3><p>Proposta escrita com âmbito, prazos e valor em euros.</p></div>
+    <div class="step rv"><h3>Construção</h3><p>Mostramos o progresso todas as semanas. Pode comentar tudo.</p></div>
+    <div class="step rv"><h3>Lançamento e suporte</h3><p>Publicação, formação rápida e manutenção mensal opcional.</p></div>
+  </div>
+</div></section>
 
-                        <form id="contact-form" class="space-y-6">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                <div>
-                                    <label class="block text-[11px] font-black uppercase tracking-widest text-gray-400 mb-2 font-tech">Your Name</label>
-                                    <input id="contact-name" name="name" type="text" required autocomplete="name" placeholder="Mustafa" class="contact-input">
-                                </div>
+<section class="section-sm"><div class="wrap"><div class="cta rv">
+  <div>
+    <span class="eyebrow" style="color:var(--amarelo)">Sem compromisso</span>
+    <h2>Demonstração e consultoria <em class="hl" style="color:var(--amarelo)">grátis</em></h2>
+    <p>Em 30 minutos analisamos o seu negócio, mostramos uma demonstração do que é possível e saímos com um plano claro e um orçamento fixo.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-yellow" href="/contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Marcar a minha demonstração</a>
+    <a class="btn btn-wa" href="https://wa.me/447394499329?text=Ol%C3%A1%20DevEase%2C%20gostaria%20de%20marcar%20a%20demonstra%C3%A7%C3%A3o%20e%20consultoria%20gr%C3%A1tis." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>WhatsApp +44 7394 499329</a>
+  </div>
+</div></div></section>
 
-                                <div>
-                                    <label class="block text-[11px] font-black uppercase tracking-widest text-gray-400 mb-2 font-tech">Your Email</label>
-                                    <input id="contact-email" name="email" type="email" required autocomplete="email" placeholder="mustafa@example.com" class="contact-input">
-                                </div>
-                            </div>
+<section class="section"><div class="wrap">
+  <div class="section-head rv"><span class="eyebrow">Blog</span><h2>Ideias práticas para <em class="hl">PME</em></h2></div>
+  <div class="grid g3"><a class="post-card rv" href="/blog/precisa-de-website-2026">
+  <div class="cover tile-a" data-k="Websites" style="background-size:90px 90px;background-repeat:repeat"></div>
+  <div class="body"><span class="date">9 de dezembro de 2026</span><h3>O seu negócio em Portugal precisa mesmo de um website em 2026?</h3><p>Perto de 4 em cada 10 empresas em Portugal ainda não têm website. Veja o que um site simples faz pelas vendas, pelo Google e pela confiança dos clientes.</p></div>
+</a><a class="post-card rv" href="/blog/saf-t-faturacao-automatizacao">
+  <div class="cover tile-b" data-k="Faturação" style="background-size:90px 90px;background-repeat:repeat"></div>
+  <div class="body"><span class="date">8 de dezembro de 2026</span><h3>SAF-T e faturação certificada: como a automação poupa horas todos os meses</h3><p>Software certificado, ATCUD, QR code e SAF-T mensal. Veja como ligar a sua loja, CRM ou folhas de cálculo ao software de faturação e acabar com a introdução manual.</p></div>
+</a><a class="post-card rv" href="/blog/tarefas-para-automatizar-com-ia">
+  <div class="cover tile-c" data-k="Automação" style="background-size:90px 90px;background-repeat:repeat"></div>
+  <div class="body"><span class="date">7 de dezembro de 2026</span><h3>6 tarefas que qualquer PME pode automatizar com IA este mês</h3><p>Em Portugal, só cerca de 11% das empresas usam IA. Seis automações práticas, com n8n e assistentes de IA, que poupam tempo sem mudar a forma como trabalha.</p></div>
+</a></div>
+</div></section>
 
-                            <div>
-                                <label class="block text-[11px] font-black uppercase tracking-widest text-gray-400 mb-2 font-tech">Select Solution Target</label>
-                                <select id="contact-service" name="service" required class="contact-input contact-select">
-                                    <option value="" disabled selected>Select a solution</option>
-                                    <option value="App Engineering">App Engineering (Flutter / React Native)</option>
-                                    <option value="Web Engineering">Web Engineering (Modern Web Apps)</option>
-                                    <option value="AI Workflows">AI Workflows (Gemini / Automation)</option>
-                                    <option value="Meta Ad Growth">Meta Ad Growth & Digital Marketing</option>
-                                </select>
-                            </div>
+<section class="section" style="padding-top:0"><div class="wrap">
+  <div class="section-head rv"><span class="eyebrow">FAQ</span><h2>Perguntas frequentes</h2></div>
+  <div class="faq"><details><summary>Quanto custa um website ou uma automação?</summary><p>Depende do âmbito. Depois da consultoria grátis enviamos um orçamento com preço fixo em euros, sem surpresas.</p></details><details><summary>Quanto tempo demora?</summary><p>Uma landing page fica pronta em cerca de 1–2 semanas; um site de 5 páginas com blog em 2–4 semanas. Automações simples, em poucos dias.</p></details><details><summary>Posso falar convosco em português?</summary><p>Sim. Pode escrever-nos em português ou em inglês, pelo formulário, email ou WhatsApp.</p></details><details><summary>Substituem o meu software de faturação certificado?</summary><p>Não. O seu software certificado pela AT continua a emitir as faturas. Nós ligamos a loja, o CRM ou as folhas a ele, quando o software tem API. Confirme sempre as obrigações fiscais com o seu contabilista.</p></details><details><summary>Garantem o primeiro lugar no Google?</summary><p>Não, e ninguém sério o garante. Fazemos um SEO técnico e local bem feito, que dá ao seu site as melhores condições para aparecer.</p></details><details><summary>O que acontece depois do lançamento?</summary><p>Oferecemos manutenção mensal: atualizações, cópias de segurança, pequenas alterações e monitorização das automações.</p></details></div>
+</div></section>
 
-                            <div>
-                                <label class="block text-[11px] font-black uppercase tracking-widest text-gray-400 mb-2 font-tech">Project Requirements</label>
-                                <textarea id="contact-requirements" name="requirements" rows="5" required placeholder="Briefly describe your targets and timeline..." class="contact-input contact-textarea"></textarea>
-                            </div>
-
-                            <input type="hidden" name="_subject" value="New DevEase Project Requirement">
-                            <input type="hidden" name="_template" value="table">
-                            <input type="hidden" name="_captcha" value="true">
-                            <input type="text" name="_honey" style="display:none">
-
-                            <div id="contact-status" class="hidden rounded-xl px-4 py-3 text-sm font-semibold font-sans" role="status" aria-live="polite"></div>
-
-                            <button id="contact-submit" type="submit" class="w-full py-5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-black text-xs uppercase tracking-widest font-tech shadow-xl shadow-purple-950/60 transition-all duration-300 hover:scale-[1.01]">
-                                <span id="contact-submit-text">Submit Requirements</span>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-10 border-t border-gray-800/80 bg-gray-950 relative z-10 text-gray-400 text-sm mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-            <span class="text-base font-bold text-white font-tech">Dev<span class="cyber-text">Ease</span> &copy; 2026</span>
-            <div class="flex items-center gap-6">
-                <a href="https://wa.me/923394022496" target="_blank" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-whatsapp text-2xl"></i></a>
-                <a href="mailto:mustafaimpex23@gmail.com" class="hover:text-blue-400 transition-colors"><i class="fa-solid fa-envelope text-xl"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Enhanced 3D Matrix Background Engine Script -->
-    <script>
-        const canvas = document.getElementById('cyber-canvas');
-        const ctx = canvas.getContext('2d');
-        let width, height;
-
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        let mouse = { x: width / 2, y: height / 2, radius: 250 };
-        window.addEventListener('mousemove', (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-        });
-
-        const nodes = [];
-        const count = 70;
-        let angleX = 0;
-        let angleY = 0;
-
-        for (let i = 0; i < count; i++) {
-            nodes.push({
-                x: (Math.random() - 0.5) * width * 1.6 + width / 2,
-                y: (Math.random() - 0.5) * height * 1.6 + height / 2,
-                z: Math.random() * 1100 + 50,
-                vx: (Math.random() - 0.5) * 1.4,
-                vy: (Math.random() - 0.5) * 1.4,
-                vz: (Math.random() - 0.5) * 2.2,
-                size: Math.random() * 4.5 + 3,
-                cube: Math.random() > 0.45,
-                rotAngle: Math.random() * Math.PI * 2
-            });
-        }
-
-        function drawWireframeCube(x, y, size, color, angle) {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(angle);
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 1.6;
-            ctx.strokeRect(-size, -size, size * 2, size * 2);
-            ctx.beginPath();
-            ctx.moveTo(-size, -size);
-            ctx.lineTo(-size * 0.5, -size * 1.4);
-            ctx.lineTo(size * 1.5, -size * 1.4);
-            ctx.lineTo(size, -size);
-            ctx.moveTo(size, size);
-            ctx.lineTo(size * 1.5, size * 0.6);
-            ctx.lineTo(size * 1.5, -size * 1.4);
-            ctx.stroke();
-            ctx.restore();
-        }
-
-        function render3D() {
-            ctx.clearRect(0, 0, width, height);
-
-            const fov = 420;
-            const centerX = width / 2;
-            const centerY = height / 2;
-            angleX += 0.005;
-
-            nodes.forEach((node, i) => {
-                node.x += node.vx;
-                node.y += node.vy;
-                node.z += node.vz;
-                node.rotAngle += 0.01;
-
-                if (node.z <= 10) node.z = 1100;
-                if (node.z > 1150) node.z = 20;
-
-                const scale = fov / (fov + node.z);
-                const projX = (node.x - centerX) * scale + centerX;
-                const projY = (node.y - centerY) * scale + centerY;
-                const projSize = node.size * scale * 2.8;
-
-                const dx = mouse.x - projX;
-                const dy = mouse.y - projY;
-                const dist = Math.hypot(dx, dy);
-
-                let mouseForceX = 0;
-                let mouseForceY = 0;
-
-                if (dist < mouse.radius) {
-                    const force = (mouse.radius - dist) / mouse.radius;
-                    mouseForceX = (dx / dist) * force * 50;
-                    mouseForceY = (dy / dist) * force * 50;
-                }
-
-                const renderX = projX - mouseForceX;
-                const renderY = projY - mouseForceY;
-
-                const alpha = Math.min(1, Math.max(0.2, (1100 - node.z) / 850));
-
-                if (node.cube) {
-                    drawWireframeCube(renderX, renderY, projSize, `rgba(147, 51, 234, ${alpha})`, node.rotAngle);
-                } else {
-                    ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
-                    ctx.beginPath();
-                    ctx.arc(renderX, renderY, projSize, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                for (let j = i + 1; j < nodes.length; j++) {
-                    const n2 = nodes[j];
-                    const scale2 = fov / (fov + n2.z);
-                    const p2X = (n2.x - centerX) * scale2 + centerX;
-                    const p2Y = (n2.y - centerY) * scale2 + centerY;
-
-                    const lineDist = Math.hypot(renderX - p2X, renderY - p2Y);
-
-                    if (lineDist < 170) {
-                        ctx.strokeStyle = `rgba(168, 85, 247, ${0.45 * (1 - lineDist / 170) * alpha})`;
-                        ctx.lineWidth = 1.3 * scale;
-                        ctx.beginPath();
-                        ctx.moveTo(renderX, renderY);
-                        ctx.lineTo(p2X, p2Y);
-                        ctx.stroke();
-                    }
-                }
-            });
-
-            requestAnimationFrame(render3D);
-        }
-        render3D();
-
-        // Navigation Toggle
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-
-        function closePortfolioModal() {
-            document.getElementById('portfolio-modal').classList.add('hidden');
-        }
-
-        function openPortfolioModal(category) {
-            const modal = document.getElementById('portfolio-modal');
-            const modalContent = document.getElementById('modal-content');
-
-            if (category === 'apps') {
-                modalContent.innerHTML = `
-                    <div class="mb-8 font-tech">
-                        <span class="px-4 py-1.5 rounded-full bg-blue-500/20 text-blue-400 text-xs font-black uppercase tracking-widest border border-blue-500/30">MOBILE CONSOLE</span>
-                        <h3 class="text-3xl font-black text-white mt-3">MOBILE APP PORTFOLIOS</h3>
-                        <p class="text-gray-400 text-sm font-sans mt-1">Cross-platform mobile applications compiled with Flutter & native Kotlin.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
-                        <div class="bg-gray-900/90 border border-gray-800 rounded-2xl p-5 flex flex-col items-center">
-                            <div class="w-full bg-black/80 rounded-xl p-4 border border-gray-800 text-center relative">
-                                <i class="fa-solid fa-person-walking text-4xl text-emerald-400 my-2"></i>
-                                <p class="text-3xl font-black text-white font-tech">8,420</p>
-                                <p class="text-[9px] text-gray-400 font-bold uppercase tracking-widest font-tech">Daily Steps Logged</p>
-                            </div>
-                            <h4 class="text-base font-bold text-white mt-4 font-tech">HealthFitness Tracker</h4>
-                            <p class="text-xs text-gray-400 text-center mt-1 font-sans">SQLite database, pedometer sensor APIs & Material 3 UI.</p>
-                        </div>
-
-                        <div class="bg-gray-900/90 border border-gray-800 rounded-2xl p-5 flex flex-col items-center">
-                            <div class="w-full bg-black/80 rounded-xl p-4 border border-gray-800 text-center relative">
-                                <i class="fa-solid fa-book-open text-4xl text-blue-400 my-2"></i>
-                                <p class="text-base font-bold text-white font-tech">Atomic Habits</p>
-                                <span class="text-[9px] px-2.5 py-0.5 rounded bg-blue-500/20 text-blue-400 font-bold font-tech">Cloudinary Stream</span>
-                            </div>
-                            <h4 class="text-base font-bold text-white mt-4 font-tech">Online Novel Reader</h4>
-                            <p class="text-xs text-gray-400 text-center mt-1 font-sans">Cloudinary cloud PDF streaming & custom reader view.</p>
-                        </div>
-
-                        <div class="bg-gray-900/90 border border-gray-800 rounded-2xl p-5 flex flex-col items-center">
-                            <div class="w-full bg-black/80 rounded-xl p-4 border border-gray-800 text-center relative">
-                                <i class="fa-solid fa-shield-halved text-4xl text-purple-400 my-2"></i>
-                                <p class="text-xs font-bold text-white font-tech">Instagram Blocked</p>
-                                <p class="text-[9px] text-red-400 font-mono mt-1">Focus Window Active</p>
-                            </div>
-                            <h4 class="text-base font-bold text-white mt-4 font-tech">App Blocker Utility</h4>
-                            <p class="text-xs text-gray-400 text-center mt-1 font-sans">Native Kotlin services & system overlay intercept window.</p>
-                        </div>
-                    </div>
-
-                    <a href="https://wa.me/923394022496?text=Hi%20DevEase,%20I%20want%20to%20build%20a%20Mobile%20App!" target="_blank" class="w-full py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs uppercase tracking-widest font-tech rounded-xl flex items-center justify-center gap-3">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span>Start Mobile App Project on WhatsApp</span>
-                    </a>
-                `;
-            } else if (category === 'ai') {
-                modalContent.innerHTML = `
-                    <div class="mb-8 font-tech">
-                        <span class="px-4 py-1.5 rounded-full bg-purple-500/20 text-purple-400 text-xs font-black uppercase tracking-widest border border-purple-500/30">WEB & AI CONSOLE</span>
-                        <h3 class="text-3xl font-black text-white mt-3">WEB & AI PORTFOLIOS</h3>
-                        <p class="text-gray-400 text-sm font-sans mt-1">Scalable web architecture combined with intelligent REST LLM agents.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-                        <div class="bg-gray-900/90 border border-gray-800 rounded-2xl p-5">
-                            <div class="bg-black/80 rounded-xl p-4 border border-gray-800">
-                                <span class="text-[10px] text-gray-500 font-mono">mustafa-impex.vercel.app</span>
-                                <h5 class="text-base font-bold text-white mt-2 font-tech">Mustafa Impex Business Portal</h5>
-                                <p class="text-xs text-gray-400 mt-1 font-sans">Export/Import enterprise platform hosted on Vercel headers.</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-gray-900/90 border border-gray-800 rounded-2xl p-5">
-                            <div class="bg-black/80 rounded-xl p-4 border border-gray-800">
-                                <span class="text-xs font-bold text-purple-400 font-tech"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Room Interior Designer</span>
-                                <p class="text-xs text-gray-300 mt-2 font-sans">Generates 3D room transformations using Stability AI REST endpoints.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <a href="https://wa.me/923394022496?text=Hi%20DevEase,%20I%20want%20to%20build%20a%20Web/AI%20Project!" target="_blank" class="w-full py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs uppercase tracking-widest font-tech rounded-xl flex items-center justify-center gap-3">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span>Start Web & AI Project on WhatsApp</span>
-                    </a>
-                `;
-            } else if (category === 'marketing') {
-                modalContent.innerHTML = `
-                    <div class="mb-8 font-tech">
-                        <span class="px-4 py-1.5 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-black uppercase tracking-widest border border-cyan-500/30">GROWTH CONSOLE</span>
-                        <h3 class="text-3xl font-black text-white mt-3">META GROWTH & AD ANALYTICS</h3>
-                        <p class="text-gray-400 text-sm font-sans mt-1">High-ROI targeted Meta ad campaigns and conversion tracking metrics.</p>
-                    </div>
-
-                    <div class="bg-gray-900/90 border border-gray-800 rounded-2xl p-6 mb-8 font-tech">
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-                            <div class="bg-black/80 p-4 rounded-xl border border-gray-800">
-                                <p class="text-[9px] text-gray-400 uppercase font-bold tracking-widest">ROAS</p>
-                                <p class="text-2xl font-black text-emerald-400 mt-1">4.8x</p>
-                            </div>
-                            <div class="bg-black/80 p-4 rounded-xl border border-gray-800">
-                                <p class="text-[9px] text-gray-400 uppercase font-bold tracking-widest">Cost / Lead</p>
-                                <p class="text-2xl font-black text-blue-400 mt-1">-38%</p>
-                            </div>
-                            <div class="bg-black/80 p-4 rounded-xl border border-gray-800">
-                                <p class="text-[9px] text-gray-400 uppercase font-bold tracking-widest">Conversions</p>
-                                <p class="text-2xl font-black text-purple-400 mt-1">+12.4k</p>
-                            </div>
-                            <div class="bg-black/80 p-4 rounded-xl border border-gray-800">
-                                <p class="text-[9px] text-gray-400 uppercase font-bold tracking-widest">Ad Budget</p>
-                                <p class="text-2xl font-black text-pink-400 mt-1">$50k+</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <a href="https://wa.me/923394022496?text=Hi%20DevEase,%20I%20want%20to%20run%20Marketing%20Ads!" target="_blank" class="w-full py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs uppercase tracking-widest font-tech rounded-xl flex items-center justify-center gap-3">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span>Start Digital Growth Campaign on WhatsApp</span>
-                    </a>
-                `;
-            }
-
-            modal.classList.remove('hidden');
-        }
-
-        // =========================================
-        // DIRECT MESSAGE -> EMAIL NOTIFICATION
-        // =========================================
-        const contactForm = document.getElementById('contact-form');
-        const contactStatus = document.getElementById('contact-status');
-        const contactSubmit = document.getElementById('contact-submit');
-        const contactSubmitText = document.getElementById('contact-submit-text');
-
-        contactForm.addEventListener('submit', async (event) => {
-            event.preventDefault();
-
-            if (!contactForm.checkValidity()) {
-                contactForm.reportValidity();
-                return;
-            }
-
-            const formData = new FormData(contactForm);
-            formData.append('_url', window.location.href);
-
-            contactSubmit.disabled = true;
-            contactSubmitText.textContent = 'SENDING...';
-
-            contactStatus.className =
-                'rounded-xl px-4 py-3 text-sm font-semibold font-sans bg-blue-500/10 border border-blue-500/30 text-blue-300';
-            contactStatus.textContent = 'Sending your project requirements...';
-
-            try {
-                const response = await fetch(
-                    'https://formsubmit.co/ajax/mustafaimpex23@gmail.com',
-                    {
-                        method: 'POST',
-                        headers: {
-                            'Accept': 'application/json'
-                        },
-                        body: formData
-                    }
-                );
-
-                const result = await response.json();
-
-                if (!response.ok || result.success !== 'true') {
-                    throw new Error(result.message || 'Unable to send the form.');
-                }
-
-                contactStatus.className =
-                    'rounded-xl px-4 py-3 text-sm font-semibold font-sans bg-emerald-500/10 border border-emerald-500/30 text-emerald-300';
-                contactStatus.textContent =
-                    'Message sent successfully. We will get back to you shortly.';
-
-                contactForm.reset();
-            } catch (error) {
-                console.error('Contact form error:', error);
-
-                contactStatus.className =
-                    'rounded-xl px-4 py-3 text-sm font-semibold font-sans bg-red-500/10 border border-red-500/30 text-red-300';
-                contactStatus.textContent =
-                    'We could not send the message right now. Please try again or contact us on WhatsApp.';
-            } finally {
-                contactSubmit.disabled = false;
-                contactSubmitText.textContent = 'Submit Requirements';
-            }
-        });
-
-    </script>
+</main>
+<footer class="footer"><div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="brand" href="/"><span class="brand-tile tile-a"></span><span class="brand-name">DevEase<small>Innovations</small></span></a>
+      <p>Websites, apps e automação com IA para empresas em Portugal, no Reino Unido e na Europa.</p>
+      <a class="btn btn-yellow" href="/contacto">Marcar demonstração grátis</a>
+    </div>
+    <div><h4>Serviços</h4><ul><li><a href="/servicos">Websites e landing pages</a></li><li><a href="/servicos">Lojas online</a></li><li><a href="/servicos">Apps Android</a></li><li><a href="/servicos">Automação com IA (n8n)</a></li><li><a href="/servicos">Chatbots WhatsApp e IA</a></li><li><a href="/servicos">SEO local</a></li></ul></div>
+    <div><h4>Navegação</h4><ul><li><a href="/">Início</a></li><li><a href="/servicos">Serviços</a></li><li><a href="/trabalhos">Trabalhos</a></li><li><a href="/sobre">Sobre nós</a></li><li><a href="/blog">Blog</a></li><li><a href="/contacto">Contacto</a></li></ul></div>
+    <div><h4>Contacto</h4><ul>
+      <li><a href="https://wa.me/447394499329?text=Ol%C3%A1%20DevEase%2C%20gostaria%20de%20marcar%20a%20demonstra%C3%A7%C3%A3o%20e%20consultoria%20gr%C3%A1tis." target="_blank" rel="noopener">WhatsApp: +44 7394 499329</a></li>
+      <li><a href="tel:+447394499329">Telefone: +44 7394 499329</a></li>
+      <li><a href="mailto:deveaseinnovations@gmail.com">deveaseinnovations@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/deveaseinnovations/" target="_blank" rel="noopener">Instagram @deveaseinnovations</a></li>
+    </ul></div>
+  </div>
+  <div class="bottom">
+    <span>© <span data-year>2026</span> DevEase Innovations. Todos os direitos reservados.</span>
+    <span>Equipa remota · Portugal · Reino Unido · Europa</span>
+  </div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/447394499329?text=Ol%C3%A1%20DevEase%2C%20gostaria%20de%20marcar%20a%20demonstra%C3%A7%C3%A3o%20e%20consultoria%20gr%C3%A1tis." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg></a>
+<div class="lang-hint" role="note"><span>Prefer English? <a href="/en">View this page in English</a></span><button aria-label="Close">×</button></div>
+<script src="/assets/js/site.js?v=3" defer></script>
 </body>
 </html>
