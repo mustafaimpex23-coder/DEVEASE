@@ -45,6 +45,11 @@
   lb.addEventListener('click', function () { lb.classList.remove('open'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
 
+  /* ---------- remember the language the visitor picks ---------- */
+  document.querySelectorAll('[data-setlang]').forEach(function (a) {
+    a.addEventListener('click', function () { sset('localStorage', 'devease_lang', a.getAttribute('data-setlang')); });
+  });
+
   /* ---------- language hint (no auto-redirect, good for SEO) ---------- */
   var alt = document.querySelector('link[rel=alternate][hreflang="' + (LANG === 'pt' ? 'en' : 'pt-PT') + '"]');
   var hint = document.querySelector('.lang-hint');
