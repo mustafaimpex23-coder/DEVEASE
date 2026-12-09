@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DevEase Admin Panel</title>
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
+<style>
+body{background:#EEF1F7}
+.adm-top{background:var(--azul-deep);color:#fff;position:sticky;top:0;z-index:20}
+.adm-top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.adm-top .brand{color:#fff}.adm-top .brand-name small{color:#9FB2D8}
+.adm-top .right{display:flex;gap:10px;align-items:center;font-size:.9rem;font-weight:700}
+.adm-top button,.seg button,.mini{font:inherit;cursor:pointer}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:5px;border-radius:999px}
+.tabs button{background:none;border:0;color:#C9D5EE;padding:9px 16px;border-radius:999px;font-weight:800;font-size:.9rem}
+.tabs button.on{background:var(--amarelo);color:var(--ink)}
+.tabs .badge{background:var(--terra);color:#fff;border-radius:999px;padding:1px 8px;font-size:.72rem;margin-left:6px}
+.logout{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 14px;border-radius:999px;font-weight:700}
+main{padding:30px 0 80px}
+.bar-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.bar-row h1{font-size:2rem;margin:0}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{background:none;border:0;padding:8px 14px;border-radius:999px;font-weight:800;font-size:.85rem;color:var(--muted)}
+.seg button.on{background:var(--azul);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border-radius:16px;padding:18px 20px;border:1px solid #DDE3EE}
+.kpi small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+.kpi b{font-family:var(--f-display);font-size:2.2rem;line-height:1.1;color:var(--ink)}
+.kpi.hl{background:var(--amarelo);border-color:var(--amarelo)}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:900px){.panels{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:16px;padding:22px;border:1px solid #DDE3EE}
+.panel.wide{grid-column:1/-1}
+.panel h2{font-family:var(--f-body);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:800}
+.rows .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;font-size:.93rem;font-weight:700;position:relative}
+.rows .r .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:1;padding:4px 8px}
+.rows .r .fill{position:absolute;left:0;top:7px;bottom:7px;background:#E5ECF9;border-radius:6px;z-index:0}
+.rows .r .n{font-variant-numeric:tabular-nums;color:var(--muted);position:relative;z-index:1;padding-right:8px}
+.rows .empty{color:var(--muted-2);font-weight:600;font-size:.9rem}
+.chart{display:flex;align-items:flex-end;gap:3px;height:170px;padding-top:10px}
+.chart .c{flex:1;background:var(--azul);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.chart .c:hover{background:var(--terra)}
+.chart .c span{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.72rem;padding:3px 7px;border-radius:6px;white-space:nowrap;margin-bottom:4px}
+.chart .c:hover span{display:block}
+.axis{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted-2);font-weight:700;margin-top:6px}
+.q{background:#fff;border-radius:16px;border:1px solid #DDE3EE;padding:22px;margin-bottom:14px}
+.q.new{border-left:6px solid var(--amarelo)}
+.q-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.q-head h3{font-family:var(--f-body);font-size:1.15rem;margin:0;font-weight:800}
+.q-head .meta{font-size:.82rem;color:var(--muted);font-weight:600}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tg{font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--linen)}
+.tg.st-new{background:var(--amarelo)}.tg.st-replied{background:#DDF2E7;color:#13573F}.tg.st-closed{background:#E4E7EE;color:#555}
+.msg{background:#F6F8FC;border-radius:12px;padding:14px 16px;white-space:pre-wrap;line-height:1.6;margin:8px 0}
+.msg.orig{background:#FFF8E1;font-size:.93rem}
+.msg small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:4px;white-space:normal}
+.q-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mini{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font-weight:800;font-size:.82rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.mini:hover{background:var(--linen);color:var(--ink)}
+.mini.wa{background:#1FAF5B;color:#fff;border-color:#1FAF5B}
+.mini.blue{background:var(--azul);color:#fff;border-color:var(--azul)}
+.mini.del{color:#A33}
+.login{max-width:420px;margin:9vh auto;background:#fff;border-radius:22px;padding:34px;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--azul)}
+.login h1{font-size:2rem}
+.hidden{display:none!important}
+.note{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<section id="login-view" class="hidden">
+  <form class="login" id="login-form">
+    <a class="brand" href="/" style="margin-bottom:20px"><span class="brand-tile tile-a"></span><span class="brand-name">DevEase<small>Admin panel</small></span></a>
+    <h1>Sign in</h1>
+    <p class="note">Only approved DevEase admin emails can see traffic and enquiries.</p>
+    <div class="form-status" id="login-status"></div>
+    <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" required autocomplete="username"></div>
+    <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" required autocomplete="current-password"></div>
+    <button class="btn btn-blue" style="width:100%" type="submit">Sign in</button>
+  </form>
+</section>
+
+<div id="app-view" class="hidden">
+  <header class="adm-top"><div class="wrap">
+    <a class="brand" href="/" target="_blank"><span class="brand-tile tile-a"></span><span class="brand-name">DevEase<small>Admin panel</small></span></a>
+    <div class="tabs" role="tablist">
+      <button class="on" data-tab="traffic">Traffic</button>
+      <button data-tab="queries">Enquiries<span class="badge hidden" id="new-badge">0</span></button>
+    </div>
+    <div class="right"><span id="who" class="tb-hide"></span><button class="logout" id="logout">Log out</button></div>
+  </div></header>
+
+  <main class="wrap">
+    <section id="tab-traffic">
+      <div class="bar-row">
+        <h1>Where your traffic comes from</h1>
+        <div class="seg" id="range"><button data-d="1">Today</button><button data-d="7">7 days</button><button data-d="30" class="on">30 days</button><button data-d="90">90 days</button></div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>Page views</small><b id="k-views">–</b></div>
+        <div class="kpi"><small>Visitors</small><b id="k-visitors">–</b></div>
+        <div class="kpi"><small>Views today</small><b id="k-today">–</b></div>
+        <div class="kpi"><small>Enquiries</small><b id="k-queries">–</b></div>
+        <div class="kpi hl"><small>New enquiries</small><b id="k-new">–</b></div>
+      </div>
+      <div class="panels">
+        <div class="panel wide"><h2>Views per day</h2><div class="chart" id="chart"></div><div class="axis" id="axis"></div></div>
+        <div class="panel"><h2>Traffic source (Google, Instagram, direct…)</h2><div class="rows" id="p-source"></div></div>
+        <div class="panel"><h2>Country</h2><div class="rows" id="p-country"></div></div>
+        <div class="panel"><h2>Top pages</h2><div class="rows" id="p-page"></div></div>
+        <div class="panel"><h2>Referring websites</h2><div class="rows" id="p-ref"></div></div>
+        <div class="panel"><h2>Device</h2><div class="rows" id="p-device"></div></div>
+        <div class="panel"><h2>Site language viewed</h2><div class="rows" id="p-lang"></div></div>
+        <div class="panel wide"><h2>Campaigns (utm_campaign)</h2><div class="rows" id="p-camp"></div>
+          <p class="note" style="margin-top:12px">Tip: add <code>?utm_source=instagram&amp;utm_campaign=bio</code> to links you share, so each one shows up here separately.</p></div>
+      </div>
+    </section>
+
+    <section id="tab-queries" class="hidden">
+      <div class="bar-row">
+        <h1>Enquiries <span class="note" style="font-family:var(--f-body)">· shown in English</span></h1>
+        <div class="seg" id="qfilter"><button data-s="new" class="on">New</button><button data-s="replied">Replied</button><button data-s="closed">Closed</button><button data-s="all">All</button></div>
+      </div>
+      <div id="q-list"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var SB = 'https://tkvrurqvdsjkjtqcikjf.supabase.co';
+  var KEY = 'sb_publishable_VtRnTLxOwclmkBv3_FUhzg_0SKe3PIF';
+  var SKEY = 'devease_admin_session';
+  var SERVICES = { website: 'Websites & landing pages', loja: 'Online store', app: 'Android app', painel: 'Web app / admin dashboard',
+    seo: 'Local SEO & Google Business Profile', redesign: 'Website audit & redesign', automacao: 'n8n process automation',
+    chatbot: 'AI agent / chatbot', leads: 'Lead management & follow-up', faturacao: 'Certified invoicing connection',
+    integracoes: 'API & webhook integration', rag: 'Knowledge-base assistant', outro: 'Other / not sure yet' };
+  var session = null, days = 30, qfilter = 'new', allQueries = [], lastNewCount = null;
+
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  ls('devease_notrack', '1'); // don't count your own visits
+
+  /* ---------- auth ---------- */
+  function saveSession(s) { session = s; ls(SKEY, s ? JSON.stringify(s) : null); }
+  function auth(body, grant) {
+    return fetch(SB + '/auth/v1/token?grant_type=' + grant, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error_description || j.msg || 'Sign-in failed'); return j; }); })
+      .then(function (j) { saveSession({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (j.expires_in || 3600), email: j.user && j.user.email }); return session; });
+  }
+  function token() {
+    if (!session) return Promise.reject(new Error('signed out'));
+    if (session.expires_at - 60 > Date.now() / 1000) return Promise.resolve(session.access_token);
+    return auth({ refresh_token: session.refresh_token }, 'refresh_token').then(function (s) { return s.access_token; });
+  }
+  function api(path, opts) {
+    opts = opts || {};
+    return token().then(function (t) {
+      var h = { apikey: KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' };
+      for (var k in (opts.headers || {})) h[k] = opts.headers[k];
+      return fetch(SB + path, { method: opts.method || 'GET', headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined });
+    }).then(function (r) {
+      if (r.status === 401) { saveSession(null); show(); throw new Error('Session expired'); }
+      if (!r.ok) return r.text().then(function (t) { throw new Error(t); });
+      return r.status === 204 ? null : r.json();
+    });
+  }
+
+  function show() {
+    var on = !!session;
+    $('login-view').classList.toggle('hidden', on);
+    $('app-view').classList.toggle('hidden', !on);
+    if (on) { $('who').textContent = session.email || ''; loadAll(); }
+  }
+
+  $('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var st = $('login-status'); st.className = 'form-status wait'; st.textContent = 'Signing in…';
+    auth({ email: $('l-email').value.trim(), password: $('l-pass').value }, 'password')
+      .then(function () { st.className = 'form-status'; show(); })
+      .catch(function (err) { st.className = 'form-status err'; st.textContent = err.message; });
+  });
+  $('logout').addEventListener('click', function () {
+    token().then(function (t) { fetch(SB + '/auth/v1/logout', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + t } }); }).catch(function () {});
+    saveSession(null); show();
+  });
+
+  /* ---------- tabs ---------- */
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      $('tab-traffic').classList.toggle('hidden', b.dataset.tab !== 'traffic');
+      $('tab-queries').classList.toggle('hidden', b.dataset.tab !== 'queries');
+    });
+  });
+  $('range').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    days = +b.dataset.d; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); loadStats();
+  });
+  $('qfilter').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    qfilter = b.dataset.s; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); renderQueries();
+  });
+
+  /* ---------- traffic ---------- */
+  function rows(el, list, label) {
+    if (!list || !list.length) { $(el).innerHTML = '<div class="empty">No data yet</div>'; return; }
+    var max = Math.max.apply(null, list.map(function (x) { return x.n; }));
+    $(el).innerHTML = list.map(function (x) {
+      var name = label ? label(x.k) : x.k;
+      return '<div class="r"><div class="fill" style="width:' + Math.max(3, Math.round(x.n / max * 100)) + '%"></div><span class="lbl" title="' + esc(x.k) + '">' + esc(name) + '</span><span class="n">' + x.n + (x.u != null ? ' · ' + x.u + ' visitors' : '') + '</span></div>';
+    }).join('');
+  }
+  function srcLabel(k) { var m = { direct: 'Direct / typed URL', google: 'Google search', instagram: 'Instagram', facebook: 'Facebook', 'facebook/instagram': 'Facebook / Instagram ad link', linkedin: 'LinkedIn', whatsapp: 'WhatsApp', internal: 'Internal' }; return m[k] || k; }
+  function loadStats() {
+    return api('/rest/v1/rpc/devease_traffic_stats', { method: 'POST', body: { days: days } }).then(function (s) {
+      $('k-views').textContent = s.views; $('k-visitors').textContent = s.visitors; $('k-today').textContent = s.today;
+      $('k-queries').textContent = s.queries; $('k-new').textContent = s.new_queries;
+      rows('p-source', s.by_source, srcLabel); rows('p-country', s.by_country); rows('p-page', s.by_page);
+      rows('p-ref', s.referrers, function (k) { try { return new URL(k).hostname + new URL(k).pathname; } catch (e) { return k; } });
+      rows('p-device', s.by_device); rows('p-lang', s.by_lang, function (k) { return k === 'pt' ? 'Portuguese pages' : (k === 'en' ? 'English pages' : k); });
+      rows('p-camp', s.by_campaign);
+      var map = {}; (s.by_day || []).forEach(function (d) { map[d.d] = d; });
+      var out = [], n = Math.max(days, 1), max = 1;
+      for (var i = n - 1; i >= 0; i--) { var dt = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); var v = map[dt] || { d: dt, n: 0, u: 0 }; out.push(v); if (v.n > max) max = v.n; }
+      $('chart').innerHTML = out.map(function (v) { return '<div class="c" style="height:' + (v.n / max * 100) + '%"><span>' + v.d + ': ' + v.n + ' views, ' + v.u + ' visitors</span></div>'; }).join('');
+      $('axis').innerHTML = '<span>' + out[0].d + '</span><span>' + out[out.length - 1].d + '</span>';
+      setBadge(s.new_queries);
+    }).catch(function (e) { if (/not allowed/.test(e.message)) alert('This account is not a DevEase admin.'); console.error(e); });
+  }
+  function setBadge(n) {
+    $('new-badge').textContent = n; $('new-badge').classList.toggle('hidden', !n);
+    document.title = (n ? '(' + n + ') ' : '') + 'DevEase Admin Panel';
+    if (lastNewCount !== null && n > lastNewCount && window.Notification && Notification.permission === 'granted') {
+      try { new Notification('New DevEase enquiry', { body: 'You have ' + n + ' new enquiries.', icon: '/assets/img/favicon.svg' }); } catch (e) {}
+    }
+    lastNewCount = n;
+  }
+
+  /* ---------- enquiries + automatic English translation ---------- */
+  function translate(text) {
+    var g = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=' + encodeURIComponent(text.slice(0, 4500));
+    return fetch(g).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      return { text: (j[0] || []).map(function (s) { return s[0]; }).join(''), lang: j[2] || '?' };
+    }).catch(function () {
+      var m = 'https://api.mymemory.translated.net/get?langpair=pt|en&de=deveaseinnovations@gmail.com&q=' + encodeURIComponent(text.slice(0, 480));
+      return fetch(m).then(function (r) { return r.json(); }).then(function (j) { return { text: j.responseData.translatedText, lang: 'pt' }; });
+    });
+  }
+  function ensureEnglish(q) {
+    if (q.message_en) return Promise.resolve();
+    return translate(q.message).then(function (t) {
+      q.message_en = t.text || q.message; q._detected = t.lang;
+      return api('/rest/v1/devease_queries?id=eq.' + q.id, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: { message_en: q.message_en } });
+    }).catch(function () {});
+  }
+  function loadQueries() {
+    return api('/rest/v1/devease_queries?select=*&order=created_at.desc&limit=300').then(function (list) {
+      allQueries = list || []; renderQueries();
+      var pending = allQueries.filter(function (q) { return !q.message_en; });
+      return pending.reduce(function (p, q) { return p.then(function () { return ensureEnglish(q); }); }, Promise.resolve()).then(function () { if (pending.length) renderQueries(); });
+    }).catch(function (e) { console.error(e); });
+  }
+  function renderQueries() {
+    var list = allQueries.filter(function (q) { return qfilter === 'all' || q.status === qfilter; });
+    if (!list.length) { $('q-list').innerHTML = '<div class="panel"><p class="mb0 note">No enquiries in this list yet.</p></div>'; return; }
+    $('q-list').innerHTML = list.map(function (q) {
+      var d = new Date(q.created_at);
+      var same = q.message_en && q.message_en.trim() === q.message.trim();
+      var phone = (q.phone || '').replace(/[^0-9]/g, '');
+      var replyMail = 'mailto:' + encodeURIComponent(q.email) + '?subject=' + encodeURIComponent('Re: your enquiry to DevEase Innovations');
+      return '<article class="q ' + (q.status === 'new' ? 'new' : '') + '" data-id="' + q.id + '">' +
+        '<div class="q-head"><div><h3>' + esc(q.name) + (q.company ? ' · <span style="font-weight:600">' + esc(q.company) + '</span>' : '') + '</h3>' +
+        '<div class="meta">' + esc(q.email) + (q.phone ? ' · ' + esc(q.phone) : '') + '</div></div>' +
+        '<div class="meta">' + d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) + '</div></div>' +
+        '<div class="tags"><span class="tg st-' + q.status + '">' + q.status + '</span>' +
+        (q.service ? '<span class="tg">' + esc(SERVICES[q.service] || q.service) + '</span>' : '') +
+        '<span class="tg">Came from: ' + esc(q.source || 'direct') + '</span><span class="tg">Site language: ' + (q.lang === 'pt' ? 'Portuguese' : 'English') + '</span>' +
+        (q.page ? '<span class="tg">Page: ' + esc(q.page) + '</span>' : '') + '</div>' +
+        '<div class="msg"><small>Message (English)</small>' + esc(q.message_en || 'Translating…') + '</div>' +
+        (same || !q.message_en ? '' : '<details><summary class="note" style="cursor:pointer;font-weight:700">Show original message</summary><div class="msg orig"><small>Original</small>' + esc(q.message) + '</div></details>') +
+        '<div class="q-actions">' +
+        '<a class="mini blue" href="' + replyMail + '">Reply by email</a>' +
+        (phone ? '<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/' + phone + '">WhatsApp</a>' : '') +
+        (q.status !== 'replied' ? '<button class="mini" data-act="replied">Mark replied</button>' : '') +
+        (q.status !== 'closed' ? '<button class="mini" data-act="closed">Close</button>' : '') +
+        (q.status !== 'new' ? '<button class="mini" data-act="new">Mark as new</button>' : '') +
+        '<button class="mini del" data-act="delete">Delete</button></div></article>';
+    }).join('');
+  }
+  $('q-list').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var id = b.closest('.q').dataset.id, act = b.dataset.act;
+    if (act === 'delete') {
+      if (!confirm('Delete this enquiry permanently?')) return;
+      api('/rest/v1/devease_queries?id=eq.' + id, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }).then(refresh);
+    } else {
+      api('/rest/v1/devease_queries?id=eq.' + id, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: { status: act } }).then(refresh);
+    }
+  });
+
+  function loadAll() {
+    loadStats(); loadQueries();
+    if (window.Notification && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (e) {} }
+  }
+  function refresh() { loadStats(); loadQueries(); }
+  setInterval(function () { if (session && !document.hidden) refresh(); }, 60000);
+
+  try { session = JSON.parse(ls(SKEY) || 'null'); } catch (e) { session = null; }
+  show();
+})();
+</script>
+</body>
+</html>
