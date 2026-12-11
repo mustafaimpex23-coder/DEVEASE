@@ -366,3 +366,37 @@ em.hl,.hl{font-style:italic;color:var(--azul)}
 .post-fig{margin:34px 0;background:var(--linen);border-radius:16px;padding:12px}
 .post-fig img{width:100%;border-radius:10px;display:block;cursor:zoom-in}
 .post-fig figcaption{font-size:.9rem;color:var(--muted);padding:10px 6px 2px;font-weight:600}
+
+/* ===================== English site: dusty cocoa theme ===================== */
+html[lang="en"]{
+  --azul:#7A5548; --azul-2:#8E6658; --azul-deep:#3A2722; --ink:#231815;
+  --cal:#FAF6F2; --linen:#F2E9E1; --line:#E5D8CC;
+  --amarelo:#E2B77E; --amarelo-2:#EBC796; --terra:#A9746E; --verde:#4F7A5A;
+  --muted:#6B5A54; --muted-2:#8E7E77;
+  --shadow:0 18px 40px -18px rgba(58,39,34,.38);
+}
+html[lang="en"] .tile-a{background-image:url("/assets/img/en-tile-a.svg")}
+html[lang="en"] .tile-b{background-image:url("/assets/img/en-tile-b.svg")}
+html[lang="en"] .tile-c{background-image:url("/assets/img/en-tile-c.svg")}
+html[lang="en"] .hero::before,html[lang="en"] .page-hero::before,html[lang="en"] .cta::before{background-image:url("/assets/img/en-pattern.svg");background-size:28px 28px;opacity:.12}
+html[lang="en"] .hero::after{background:radial-gradient(circle,rgba(169,116,110,.45),transparent 65%)}
+html[lang="en"] .footer::before{background:var(--amarelo)}
+html[lang="en"] .btn-yellow{box-shadow:0 6px 0 #B98A52}
+html[lang="en"] .btn-yellow:hover{box-shadow:0 8px 0 #B98A52}
+html[lang="en"] .btn-yellow:active{box-shadow:0 2px 0 #B98A52}
+html[lang="en"] .mosaic .float{box-shadow:0 8px 0 #B98A52}
+html[lang="en"] .eyebrow::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='6' fill='%237A5548'/%3E%3Ccircle cx='10' cy='10' r='4' fill='%23E2B77E'/%3E%3C/svg%3E") center/contain no-repeat}
+html[lang="en"] .band-track span::after{background:var(--azul-deep);border-radius:50%;transform:none}
+html[lang="en"] .track::after{background-image:url("/assets/img/en-tile-a.svg")}
+html[lang="en"] .field input:focus,html[lang="en"] .field select:focus,html[lang="en"] .field textarea:focus{box-shadow:0 0 0 4px rgba(122,85,72,.18)}
+html[lang="en"] .rows .r .fill{background:#EFE3D9}
+html[lang="en"] ::selection{background:var(--amarelo)}
+html[lang="en"] .on-dark .lead,html[lang="en"] .page-hero .lead,html[lang="en"] .dark p,html[lang="en"] .hero-meta{color:#E9DCD2}
+html[lang="en"] .crumbs{color:#CDB5A6}
+html[lang="en"] .track p{color:#EFE3D9}
+html[lang="en"] .track li span small{color:#D8C3B5}
+html[lang="en"] .cta p{color:#F7ECE6}
+html[lang="en"] .footer{color:#D8C8BE}
+html[lang="en"] .footer .brand-name small{color:#B9A498}
+html[lang="en"] .topbar{color:#E3D3C8}
+html[lang="en"] .post-meta{color:#E9DCD2}
