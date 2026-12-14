@@ -424,3 +424,5 @@ html[lang="en"] .post-meta{color:#E9DCD2}
 .plan.pop{transform:translateY(-8px);background:linear-gradient(180deg,#fff, #fffdf5)}
 .plan-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:-10px 0 34px;font-weight:700;font-size:.92rem}
 .plan-trust span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.nav a,.site-header .btn{white-space:nowrap}
+@media (min-width:1021px) and (max-width:1240px){.nav{gap:0}.nav a{padding:9px 9px;font-size:.9rem}.site-header .btn{padding-left:16px;padding-right:16px;font-size:.9rem}}
