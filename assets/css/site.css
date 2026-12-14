@@ -400,3 +400,20 @@ html[lang="en"] .footer{color:#D8C8BE}
 html[lang="en"] .footer .brand-name small{color:#B9A498}
 html[lang="en"] .topbar{color:#E3D3C8}
 html[lang="en"] .post-meta{color:#E9DCD2}
+/* Pricing */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
+@media (max-width:1100px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.plans{grid-template-columns:1fr}}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;display:flex;flex-direction:column;position:relative}
+.plan.pop{border:2px solid var(--azul);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
+.plan-badge{position:absolute;top:-13px;left:24px;background:var(--amarelo);color:var(--ink);font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.plan h3{margin:0 0 4px}.plan-sub{color:var(--muted,#5b6478);margin:0 0 14px;font-size:.95rem}
+.plan-price{font-family:var(--f-display,inherit);font-size:2rem;font-weight:800;color:var(--azul-deep);margin:0 0 18px;line-height:1.1}
+.plan-price small{display:block;font-family:var(--f-body);font-size:.85rem;font-weight:600;color:var(--muted,#5b6478);margin-top:4px}
+.plan ul{list-style:none;padding:0;margin:0 0 14px;font-size:.95rem}
+.plan li{padding:6px 0 6px 28px;position:relative;line-height:1.4}
+.plan-in li::before{content:"✓";position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:#E3F2EA;color:#1F7A5A;font-weight:900;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.plan-out li{color:#8a8f9c}
+.plan-out li::before{content:"✕";position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:#F7E4E0;color:#B23A2A;font-weight:900;font-size:.75rem;display:flex;align-items:center;justify-content:center}
+.plan-btn{margin-top:auto;width:100%;font-size:.9rem;padding:14px 16px;text-align:center}
+.plan-note{max-width:820px;margin:28px auto 0;text-align:center;color:var(--muted,#5b6478);font-size:.95rem}
