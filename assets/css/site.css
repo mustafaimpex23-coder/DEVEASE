@@ -417,3 +417,10 @@ html[lang="en"] .post-meta{color:#E9DCD2}
 .plan-out li::before{content:"✕";position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:#F7E4E0;color:#B23A2A;font-weight:900;font-size:.75rem;display:flex;align-items:center;justify-content:center}
 .plan-btn{margin-top:auto;width:100%;font-size:.9rem;padding:14px 16px;text-align:center}
 .plan-note{max-width:820px;margin:28px auto 0;text-align:center;color:var(--muted,#5b6478);font-size:.95rem}
+.plan-was{margin:0 0 2px;font-size:.85rem;color:#8a8f9c}.plan-was s{color:#B23A2A;font-weight:700}
+.plan-from{display:block;font-family:var(--f-body);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted,#5b6478)}
+.plan-price{margin-bottom:10px}
+.plan-deliv{display:inline-block;background:var(--linen);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700;margin:0 0 16px;align-self:flex-start}
+.plan.pop{transform:translateY(-8px);background:linear-gradient(180deg,#fff, #fffdf5)}
+.plan-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:-10px 0 34px;font-weight:700;font-size:.92rem}
+.plan-trust span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px}
