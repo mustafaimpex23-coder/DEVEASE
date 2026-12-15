@@ -3,7 +3,7 @@
   'use strict';
   var SB_URL = 'https://tkvrurqvdsjkjtqcikjf.supabase.co';
   var SB_KEY = 'sb_publishable_VtRnTLxOwclmkBv3_FUhzg_0SKe3PIF';
-  var NOTIFY_EMAIL = 'deveaseinnovations@gmail.com';
+  var NOTIFY_EMAIL = 'deveaseorg786@gmail.com';
   var LANG = document.documentElement.lang && document.documentElement.lang.indexOf('pt') === 0 ? 'pt' : 'en';
 
   function store(kind) { try { return window[kind]; } catch (e) { return null; } }
