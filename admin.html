@@ -210,7 +210,7 @@ main{padding:30px 0 80px}
     if (on) { $('who').textContent = session.email || ''; loadAll(); }
   }
 
-  var ADMINS = ['deveaseinnovations@gmail.com', 'mustafaimpex23@gmail.com'];
+  var ADMINS = ['deveaseorg786@gmail.com', 'mustafaimpex23@gmail.com'];
   var ADMIN_URL = location.origin + '/admin';
   var loginMode = 'login';
   function authPost(path, body, tok) {
@@ -347,7 +347,7 @@ main{padding:30px 0 80px}
     return fetch(g).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       return { text: (j[0] || []).map(function (s) { return s[0]; }).join(''), lang: j[2] || '?' };
     }).catch(function () {
-      var m = 'https://api.mymemory.translated.net/get?langpair=pt|en&de=deveaseinnovations@gmail.com&q=' + encodeURIComponent(text.slice(0, 480));
+      var m = 'https://api.mymemory.translated.net/get?langpair=pt|en&de=deveaseorg786@gmail.com&q=' + encodeURIComponent(text.slice(0, 480));
       return fetch(m).then(function (r) { return r.json(); }).then(function (j) { return { text: j.responseData.translatedText, lang: 'pt' }; });
     });
   }
