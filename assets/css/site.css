@@ -463,3 +463,18 @@ html[lang="en"] .post-meta{color:#E9DCD2}
 .plan-pay h4{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin:0 0 4px}
 .plan-pay h4 svg{width:19px;height:19px;color:var(--azul)}
 .plan-pay p{margin:0;font-size:.92rem;color:#4a4f5c}
+/* de-template pass */
+em.hl,.hl,.on-dark em.hl,.on-dark .hl,.hero h1 .hl{font-style:inherit;color:inherit;white-space:normal}
+.hero h1 .hl::after{display:none}
+.section-head .eyebrow,.cta .eyebrow{display:none}
+.real{display:none}
+.band{display:none}
+.mosaic .float{display:none}
+html[lang="en"] .prob .stat{display:none}
+.hero .pill{display:none}
+.hero-shot{margin:0;align-self:center;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15)}
+.hero-shot .bar{display:flex;gap:6px;padding:10px 12px;background:#f1ece6}
+.hero-shot .bar i{width:10px;height:10px;border-radius:50%;background:#d9cfc4}
+.hero-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.hero-shot figcaption{font-size:.8rem;color:#6b7080;padding:8px 12px;background:#fff}
+@media (max-width:900px){.hero-shot{margin-top:28px}}
