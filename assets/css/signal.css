@@ -197,13 +197,13 @@ section{position:relative}
 .p-fleet{grid-column:3/span 10}
 .p-fleet .shot{aspect-ratio:2.08/1;background:#e9eef6}
 .p-fleet .shot img{height:100%;object-fit:cover;object-position:left top}
-.p-fleet .stack{position:absolute;left:-4%;bottom:-8%;width:34%;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.p-fleet .stack{position:absolute;left:-4%;top:-10%;width:34%;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5)}
 @media (max-width:900px){
   .work-list{row-gap:72px}
   .p-won,.p-helm,.p-fleet{grid-column:1/-1;margin-top:0}
   .p-lux .shot{aspect-ratio:4/3}
   .p-helm .shot{aspect-ratio:4/3}
-  .p-fleet .stack{left:10px;bottom:-14px;width:44%}
+  .p-fleet .stack{left:10px;top:-14px;width:44%}
 }
 @media (max-width:640px){.p-lux .shot{aspect-ratio:3/4}.proj .go{width:46px;height:46px}}
 
