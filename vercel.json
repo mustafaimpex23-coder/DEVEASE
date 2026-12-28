@@ -4,7 +4,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/assets/(.*)",
+      "source": "/(media|fonts|img)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -41,23 +41,178 @@
   ],
   "redirects": [
     {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/services",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/web-design",
+      "destination": "/services/websites",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/ecommerce-websites",
+      "destination": "/services/online-stores",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/ai-automation",
+      "destination": "/services/ai-automation",
+      "permanent": true
+    },
+    {
+      "source": "/en/work",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/en/about",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/en/pricing",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
       "source": "/en/blog/does-your-business-need-a-website",
-      "destination": "/en/blog/small-business-website-checklist",
+      "destination": "/blog/small-business-website-checklist",
       "permanent": true
     },
     {
       "source": "/en/blog/saf-t-invoicing-automation-portugal",
-      "destination": "/en/blog/connect-online-shop-to-xero-quickbooks",
+      "destination": "/blog/connect-online-shop-to-xero-quickbooks",
       "permanent": true
     },
     {
       "source": "/en/blog/tasks-to-automate-with-ai",
-      "destination": "/en/blog/speed-to-lead-automation",
+      "destination": "/blog/speed-to-lead-automation",
       "permanent": true
     },
     {
       "source": "/en/blog/bilingual-website-portuguese-english",
-      "destination": "/en/blog",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/:slug",
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/servicos",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/servicos/criacao-de-sites",
+      "destination": "/services/websites",
+      "permanent": true
+    },
+    {
+      "source": "/servicos/lojas-online",
+      "destination": "/services/online-stores",
+      "permanent": true
+    },
+    {
+      "source": "/servicos/automacao-com-ia",
+      "destination": "/services/ai-automation",
+      "permanent": true
+    },
+    {
+      "source": "/trabalhos",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/sobre",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contacto",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/precos",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/blog/loja-online-mb-way-multibanco",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/quanto-custa-um-site-em-portugal",
+      "destination": "/blog/how-much-does-a-small-business-website-cost",
+      "permanent": true
+    },
+    {
+      "source": "/blog/website-bilingue-portugues-ingles",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/como-aparecer-no-google-negocio-local",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/whatsapp-business-respostas-automaticas-ia",
+      "destination": "/blog/ai-chatbot-for-small-business",
+      "permanent": true
+    },
+    {
+      "source": "/blog/lei-europeia-acessibilidade-sites-lojas-online",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/saf-t-faturacao-automatizacao",
+      "destination": "/blog/connect-online-shop-to-xero-quickbooks",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tarefas-para-automatizar-com-ia",
+      "destination": "/blog/speed-to-lead-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/quanto-custa-loja-shopify-portugal",
+      "destination": "/blog/how-much-does-it-cost-to-build-a-shopify-store-uk",
+      "permanent": true
+    },
+    {
+      "source": "/blog/quanto-custa-manter-um-site",
+      "destination": "/blog/website-maintenance-cost-uk",
+      "permanent": true
+    },
+    {
+      "source": "/blog/preciso-de-site-se-tenho-instagram",
+      "destination": "/blog/do-i-need-a-website-if-i-have-instagram",
+      "permanent": true
+    },
+    {
+      "source": "/blog/precisa-de-website-2026",
+      "destination": "/blog/small-business-website-checklist",
       "permanent": true
     }
   ]

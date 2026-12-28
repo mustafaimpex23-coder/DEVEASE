@@ -1,0 +1,165 @@
+/* DevEase Innovations: opening film, gold thread, automation demo, enquiry form */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, root = document.documentElement;
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var here = document.currentScript.src;
+  function get(k, s) { try { return window[s || 'sessionStorage'].getItem(k); } catch (e) { return null; } }
+
+  var isHome = !!$('film');
+  if (isHome) {
+  /* ---------- live 3D logo ---------- */
+  var mounted = false;
+  function logo() {
+    if (mounted) return; mounted = true;
+    import(new URL('logo3d.js', here).href).then(function (m) { m.mountLogo($('logo3d'), still); $('logo3d').classList.add('live'); }).catch(function () {});
+  }
+
+  /* ---------- opening film ---------- */
+  var film = $('film'), reel = $('reel'), sound = $('sound'), timer;
+  function endFilm() {
+    clearTimeout(timer); logo(); playBack();
+    film.classList.add('out'); root.style.overflow = document.body.style.overflow = 'visible';
+    setTimeout(function () { root.classList.remove('has-film'); root.style.overflow = document.body.style.overflow = ''; reel.pause(); layout(); }, 900);
+  }
+  function startFilm() {
+    if (!reel.src) { reel.src = innerHeight > innerWidth * 1.2 ? 'media/film-tall.mp4' : innerWidth < 900 ? 'media/film-small.mp4' : 'media/film.mp4'; reel.preload = 'auto'; }
+    reel.muted = true; label();
+    var t0 = Date.now(), begun = false;
+    timer = setTimeout(function () { if (!begun) endFilm(); }, 25000);           // very slow connection: go straight to the site
+    function begin() {
+      if (begun) return; begun = true; clearTimeout(timer);
+      setTimeout(function () { var p = reel.play(); if (p) p.then(function () { film.classList.add('on'); }).catch(function () { film.addEventListener('pointerdown', function () { reel.play().then(function () { film.classList.add('on'); }); }, { once: true }); }); }, Math.max(0, 1100 - (Date.now() - t0)));
+    }
+    if (reel.readyState >= 3) begin(); else reel.addEventListener('canplay', begin, { once: true });
+  }
+  function label() { sound.textContent = reel.muted ? 'Sound on' : 'Sound off'; }
+  sound.addEventListener('click', function () { reel.muted = !reel.muted; label(); });
+  $('skip').addEventListener('click', endFilm); reel.addEventListener('ended', endFilm); reel.addEventListener('error', endFilm);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('has-film')) endFilm(); });
+  if (root.classList.contains('has-film')) startFilm(); else { logo(); addEventListener('load', function () { playBack(); }); }
+
+  /* ---------- the film keeps playing behind the 3D logo (clean version, no text) ---------- */
+  var back = $('back'), backOn = false;
+  function playBack() {
+    if (still || backOn) return; backOn = true;
+    back.src = innerWidth < 900 ? 'media/back-small.mp4' : 'media/back.mp4';
+    back.addEventListener('playing', function () { back.classList.add('on'); }, { once: true });
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) back.play().catch(function () {}); else back.pause(); }).observe(back);
+  }
+
+  }
+
+  /* ---------- menu ---------- */
+  var menu = $('menu'), nav = $('nav');
+  function open(v) { nav.classList.toggle('open', v); menu.setAttribute('aria-expanded', v); menu.textContent = v ? 'Close' : 'Menu'; }
+  menu.addEventListener('click', function () { open(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) open(false); });
+
+  /* ---------- recordings play only while visible ---------- */
+  var seen = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!still) v.play().catch(function () {}); } else v.pause(); });
+  }, { rootMargin: '120px' });
+  document.querySelectorAll('video[data-src]').forEach(function (v) { if (still) v.controls = true; seen.observe(v); });
+
+  /* ---------- the gold thread: runs down every page ---------- */
+  var svg = $('thread'), way = svg.children[0], run = svg.children[1], halo = svg.children[2], dot = svg.children[3], len = 0, table = [], at = 0, want = 0, busy = false;
+  function layout() {
+    var m = svg.parentNode.getBoundingClientRect(), W = m.width, side = Math.max(9, Math.min(36, W * .025));
+    var p = [].map.call(svg.parentNode.querySelectorAll('.node'), function (n) { var r = n.getBoundingClientRect(); return [r.left - m.left, r.top - m.top]; });
+    if (p.length < 2) { svg.style.display = 'none'; return; }
+    svg.setAttribute('width', W); svg.setAttribute('height', m.height);
+    var d = 'M' + p[0], r = 22;
+    for (var i = 1; i < p.length; i++) {
+      var a = p[i - 1], b = p[i];
+      if (Math.abs(a[1] - b[1]) < 6 || (Math.abs(a[0] - b[0]) < 4 && b[1] - a[1] < 400)) { d += 'L' + b; continue; }                   // steps side by side
+      var lane = i % 2 ? side : W - side, y1 = a[1] + r, y2 = b[1] - 34;
+      if (W < 860 || !isHome || y2 - y1 < 90) { lane = side; }
+      var s1 = Math.sign(lane - a[0]) || 1, s2 = Math.sign(b[0] - lane) || 1, q1 = Math.min(r, Math.abs(lane - a[0]) / 2), q2 = Math.min(r, Math.abs(b[0] - lane) / 2);
+      if (y2 - y1 < 60) { d += 'L' + b; continue; }
+      var flat = i > 1 && Math.abs(p[i - 2][1] - a[1]) < 6;                        // leaving the steps: keep going sideways
+      d += (flat ? '' : 'V' + (y1 - q1) + 'q0 ' + q1 + ' ' + s1 * q1 + ' ' + q1) + 'H' + (lane - s1 * q1) + 'q' + s1 * q1 + ' 0 ' + s1 * q1 + ' ' + q1 +
+        'V' + (y2 - q2) + 'q0 ' + q2 + ' ' + s2 * q2 + ' ' + q2 + 'H' + (b[0] - s2 * q2) + 'q' + s2 * q2 + ' 0 ' + s2 * q2 + ' ' + q2 + 'V' + b[1];
+    }
+    way.setAttribute('d', d); run.setAttribute('d', d); len = way.getTotalLength(); run.style.strokeDasharray = len;
+    table = []; for (var k = 0; k <= 400; k++) table.push(way.getPointAtLength(len * k / 400).y);
+    at = -1; aim();
+  }
+  function aim() {
+    if (!table.length) return;
+    var y = innerHeight * .6 - svg.parentNode.getBoundingClientRect().top, k = 0; while (k < 400 && table[k + 1] <= y) k++;
+    var span = (table[k + 1] || y) - table[k]; want = len * Math.min(1, (k + (span > .5 ? Math.max(0, Math.min(1, (y - table[k]) / span)) : 0)) / 400);
+    if (at < 0 || still) at = want;
+    if (!busy) { busy = true; requestAnimationFrame(move); }
+  }
+  function move() {
+    at += (want - at) * .14; if (Math.abs(want - at) < .5) at = want;
+    var p = way.getPointAtLength(at); run.style.strokeDashoffset = len - at;
+    [dot, halo].forEach(function (c) { c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); });
+    if (at !== want) requestAnimationFrame(move); else busy = false;
+  }
+  addEventListener('scroll', aim, { passive: true }); new ResizeObserver(layout).observe(svg.parentNode);
+
+  /* ---------- automation demo ---------- */
+  if ($('pick')) {
+  var DEMO = [
+    { q: 'Do you have red roses for tomorrow?', s: ['Telegram, 11:04 pm', 'A stock question', 'Red roses, needed tomorrow', '48 stems in stock, delivery open', 'Sent at 11:04 pm'], a: 'Yes, we have red roses for tomorrow. A bouquet of 12 can arrive before noon. Shall I reserve one for you?' },
+    { q: 'Where is my order 1042?', s: ['Telegram, 11:20 pm', 'An order question', 'Order number 1042', 'Out for delivery tomorrow, 9 to 11 am', 'Sent at 11:20 pm'], a: 'Order 1042 is packed and arrives tomorrow between 9 and 11 am. You will get a message when the driver sets off.' },
+    { q: 'My flowers arrived damaged.', s: ['Telegram, 11:47 pm', 'A complaint, marked urgent', 'Damaged on arrival, customer upset', 'Delivered today, still covered', 'Reply sent, owner alerted'], a: 'I am sorry about that. Please send a photo here. I have told the shop owner, who will contact you first thing in the morning.' }
+  ];
+  var steps = $('steps').children, chat = $('chat'), pick = $('pick'), jobs = [];
+  DEMO.forEach(function (d, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = d.q; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { demo(i); }); pick.append(b); });
+  function say(cls, text) { var m = document.createElement('div'); m.className = 'msg ' + cls; m.textContent = text; chat.append(m); return m; }
+  function demo(i) {
+    jobs.forEach(clearTimeout); jobs = []; var d = DEMO[i];
+    [].forEach.call(pick.children, function (b, k) { b.setAttribute('aria-pressed', k === i); });
+    chat.querySelectorAll('.msg').forEach(function (m) { m.remove(); });
+    [].forEach.call(steps, function (li, k) { li.className = ''; li.querySelector('span').textContent = d.s[k]; });
+    say('me', d.q); var wait;
+    [].forEach.call(steps, function (li, k) {
+      jobs.push(setTimeout(function () {
+        li.classList.add('on'); if (k) steps[k - 1].classList.add('done');
+        if (k === 2) wait = say('bot', 'Typing…');
+        if (k === 4) { if (wait) wait.remove(); say('bot', d.a); }
+      }, still ? 0 : 250 + k * 950));
+    });
+  }
+  new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); demo(0); } }, { threshold: .4 }).observe($('steps'));
+  }
+
+  /* ---------- enquiry form: saved to the admin panel and emailed (same table as the current site) ---------- */
+  var SB_URL = 'https://tkvrurqvdsjkjtqcikjf.supabase.co', SB_KEY = 'sb_publishable_VtRnTLxOwclmkBv3_FUhzg_0SKe3PIF', MAIL = 'deveaseorg786@gmail.com';
+  var form = $('enquiry'), sent = $('sent'), live = /devease/.test(location.hostname);
+  if (form) {
+  if ($('list')) $('list').addEventListener('click', function (e) { var s = e.target.dataset.s; if (!s) return; $('f-service').value = s; $('contact').scrollIntoView(); $('f-name').focus({ preventScroll: true }); });
+  if (location.hash.length > 1 && form.querySelector('option[value="' + CSS.escape(location.hash.slice(1)) + '"]')) $('f-service').value = location.hash.slice(1);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); if (!form.reportValidity() || form._honey.value) return;
+    var v = function (n, max) { return String(form.elements[n].value).trim().slice(0, max) || null; };
+    if (!live) { sent.textContent = 'This is a preview, so nothing was sent. On the live site this goes to your admin panel and email.'; return; }
+    var data = { name: v('name', 120), email: v('email', 200), phone: v('phone', 40), company: v('company', 160), service: v('service', 120), message: v('message', 5000), lang: 'en', page: location.pathname.slice(0, 300), source: (get('devease_src') || 'direct').slice(0, 120) };
+    var btn = form.querySelector('button'); btn.disabled = true; sent.textContent = 'Sending your request…';
+    var save = fetch(SB_URL + '/rest/v1/devease_queries', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(data) }).then(function (r) { if (!r.ok) throw 0; });
+    var m = new FormData(); Object.keys(data).forEach(function (k) { m.append(k, data[k] || '-'); }); m.append('_subject', 'New DevEase enquiry: ' + data.name); m.append('_template', 'table'); m.append('_captcha', 'false'); m.append('_replyto', data.email);
+    var mail = fetch('https://formsubmit.co/ajax/' + MAIL, { method: 'POST', headers: { Accept: 'application/json' }, body: m }).then(function (r) { if (!r.ok) throw 0; });
+    Promise.allSettled([save, mail]).then(function (r) {
+      var ok = r.some(function (x) { return x.status === 'fulfilled'; }); btn.disabled = false;
+      sent.textContent = ok ? 'We have your request and will reply within one business day.' : 'Your request was not sent. Try again, or message us on WhatsApp.'; if (ok) form.reset();
+    });
+  });
+  }
+
+  /* ---------- visit counting for the admin panel (same endpoint as before, no cookies) ---------- */
+  if (live && get('devease_notrack', 'localStorage') !== '1') {
+    var qs = new URLSearchParams(location.search), q = {}, id = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); });
+    ['utm_source', 'utm_medium', 'utm_campaign', 'gclid', 'fbclid'].forEach(function (k) { if (qs.get(k)) q[k] = qs.get(k).slice(0, 120); });
+    var vid = get('devease_vid', 'localStorage') || Date.now().toString(36) + Math.random().toString(36).slice(2, 10), from = '', tz = '';
+    try { localStorage.setItem('devease_vid', vid); from = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (from !== location.hostname && (from || q.utm_source || !get('devease_src'))) sessionStorage.setItem('devease_src', q.utm_source || from || 'direct'); } catch (e) {}
+    var secs = 0, last = Date.now(), post = function (b) { var d = JSON.stringify(b); try { if (navigator.sendBeacon('/api/track', new Blob([d], { type: 'application/json' }))) return; } catch (e) {} fetch('/api/track', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: d }).catch(function () {}); };
+    var ping = function () { if (!document.hidden) secs += (Date.now() - last) / 1000; last = Date.now(); post({ t: 'ping', id: id, dur: Math.round(secs) }); };
+    post({ t: 'view', id: id, sid: vid, path: location.pathname, ref: document.referrer || '', q: q, lang: 'en', tz: tz });
+    setInterval(function () { if (!document.hidden) ping(); }, 15000); addEventListener('pagehide', ping);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { secs += (Date.now() - last) / 1000; last = Date.now(); post({ t: 'ping', id: id, dur: Math.round(secs) }); } else last = Date.now(); });
+  }
+  $('year').textContent = new Date().getFullYear();
+})();
