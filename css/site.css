@@ -249,3 +249,4 @@ a.pic{display:block}.uses{font-size:16px}.flow+.flow{margin-top:clamp(80px,9vw,1
 @media(max-width:860px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}.arrows{display:none}}@media(max-width:560px){.minis{grid-template-columns:minmax(0,1fr)}}
 .pic.cut img[src*=visitor]{object-position:0 0}#tabs{scroll-margin-top:28px}
 .auto .two dt{color:var(--ivory)}.auto .two dd{color:var(--beige)}
+.story.sand{background:var(--beige)}.story .wf{margin-top:clamp(56px,7vw,96px)}.story .seeall{margin-top:clamp(36px,4vw,56px)}
