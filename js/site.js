@@ -141,11 +141,9 @@
     var btn = form.querySelector('button'); btn.disabled = true; sent.textContent = 'Sending your request…';
     var save = fetch(SB_URL + '/rest/v1/devease_queries', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(data) }).then(function (r) { if (!r.ok) throw 0; });
     var m = new FormData(); Object.keys(data).forEach(function (k) { m.append(k, data[k] || '-'); }); m.append('_subject', 'New DevEase enquiry: ' + data.name); m.append('_template', 'table'); m.append('_captcha', 'false'); m.append('_replyto', data.email);
-    var mail = fetch('https://formsubmit.co/ajax/' + MAIL, { method: 'POST', headers: { Accept: 'application/json' }, body: m }).then(function (r) { if (!r.ok) throw 0; });
-    Promise.allSettled([save, mail]).then(function (r) {
-      var ok = r.some(function (x) { return x.status === 'fulfilled'; }); btn.disabled = false;
-      sent.textContent = ok ? 'We have your request and will reply within one business day.' : 'Your request was not sent. Try again, or message us on WhatsApp.'; if (ok) form.reset();
-    });
+    var mail = fetch('https://formsubmit.co/ajax/' + MAIL, { method: 'POST', keepalive: true, headers: { Accept: 'application/json' }, body: m }).then(function (r) { if (!r.ok) throw 0; });
+    /* Confirm as soon as one of the two has worked; the slower one carries on in the background. */
+    Promise.any([save, mail]).then(function () { sent.textContent = 'We have your request and will reply within one business day.'; form.reset(); }, function () { sent.textContent = 'Your request was not sent. Try again, or message us on WhatsApp.'; }).then(function () { btn.disabled = false; });
   });
   }
 
