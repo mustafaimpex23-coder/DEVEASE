@@ -180,5 +180,6 @@ a.pic{display:block}.uses{font-size:16px}.flow+.flow{margin-top:clamp(80px,9vw,1
 .mid2{margin-top:clamp(72px,8vw,120px);font-size:clamp(30px,3.4vw,50px)}
 .wf.all{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4vw,64px) clamp(18px,2vw,30px)}.wf.all article:not(.w2) .pic.board{padding:14px}.wf.all article:not(.w2) h3{font-size:clamp(20px,1.6vw,24px)}
 .auto .cap p{color:var(--beige)}.auto .cap a{color:var(--ivory)}.auto .pic.board{box-shadow:inset 0 0 0 1px rgb(232 220 197/.14)}
+.auto .under{color:var(--beige)}
 @media(max-width:860px){.wf,.wf.all{grid-template-columns:minmax(0,1fr)}.wf article:not(.w2) .pic.board{aspect-ratio:auto}}
 @media(max-width:860px){.row,.part,.what dl,.two{grid-template-columns:minmax(0,1fr)}}
