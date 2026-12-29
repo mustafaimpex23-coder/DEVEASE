@@ -34,7 +34,7 @@
       reel.muted = true; label();
       go().catch(function (e) { if (e.name !== 'AbortError') { clearTimeout(timer); film.classList.add('ask'); } });   // battery saver: one tap starts it
     });
-    ['touchend', 'click', 'keydown'].forEach(function (n) { film.addEventListener(n, touch); });
+    ['pointerdown', 'pointerup', 'touchend', 'click'].forEach(function (n) { film.addEventListener(n, touch); });
     addEventListener('keydown', touch);
   }
   function go() { var p = reel.play(); return p || Promise.resolve(); }
@@ -42,8 +42,8 @@
     reel.muted = !on; label();
     go().catch(function () { if (on && !film.classList.contains('out')) { reel.muted = true; waiting = true; label(); go().catch(function () {}); } });
   }
-  function touch(e) { if (!waiting || e.key === 'Escape' || e.target.closest && e.target.closest('.bar')) return; waiting = false; if (reel.muted || reel.paused) hear(true); }
-  function label() { sound.textContent = !reel.muted ? 'Sound off' : waiting ? 'Tap for sound' : 'Sound on'; }
+  function touch(e) { if (!waiting || e.type === 'pointerdown' && e.pointerType !== 'mouse' || e.key === 'Escape' || e.target.closest && e.target.closest('.bar')) return; waiting = false; if (reel.muted || reel.paused) hear(true); }
+  function label() { sound.textContent = reel.muted ? 'Sound on' : 'Sound off'; film.classList.toggle('quiet', reel.muted && waiting); }
   sound.addEventListener('click', function () { waiting = false; hear(reel.muted); });
   $('skip').addEventListener('click', endFilm); reel.addEventListener('ended', endFilm); reel.addEventListener('error', endFilm);
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('has-film')) endFilm(); });
