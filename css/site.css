@@ -289,9 +289,9 @@ a.pic{display:block}.uses{font-size:16px}.flow+.flow{margin-top:clamp(80px,9vw,1
 /* phone: same as the laptop, the film fills the whole first screen behind the text, the buttons and the logo */
 .hero{display:block;padding-bottom:0;overflow:hidden}
 .hero .in{display:block;position:relative;z-index:1;align-content:start;min-height:max(calc(100svh - 120px),560px);padding-top:34px;padding-bottom:140px;width:100%}
-.hero #back{position:absolute;inset:-200px 0 0;width:100%;height:calc(100% + 200px);aspect-ratio:auto;object-fit:cover;object-position:50% 50%;filter:brightness(1.45)}
-.hero::after{display:block;background:linear-gradient(#103d2e,rgb(16 61 46/.62) 16%,rgb(16 61 46/.5) 46%,transparent 62%,transparent 86%,#103d2e)}
-.hero h1,.hero p{text-shadow:0 0 4px rgb(14 54 40/.95),0 0 14px rgb(14 54 40/.95),0 0 26px rgb(14 54 40/.7)}.hero p{color:var(--ivory)}
+.hero #back{position:absolute;inset:-150px 0 0;width:100%;height:calc(100% + 150px);aspect-ratio:auto;object-fit:cover;object-position:50% 50%;filter:brightness(1.2) contrast(1.12) saturate(1.2)}
+.hero{isolation:isolate}.hero::after{display:block;mix-blend-mode:lighten;background:linear-gradient(#103d2e 26%,rgb(16 61 46/0) 56%,rgb(16 61 46/0) 84%,#103d2e)}
+.hero h1,.hero p{text-shadow:0 1px 2px rgb(6 30 22/.9),0 0 8px rgb(10 44 32/.9),0 0 18px rgb(10 44 32/.8)}.hero p{color:var(--ivory)}
 .hero .act .line{background:rgb(16 61 46/.86)}
 .hero #logo3d{position:absolute;left:calc(var(--pad) - 6px);bottom:14px;width:130px;height:112px;margin:0}
 }
