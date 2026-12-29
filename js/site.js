@@ -81,6 +81,19 @@
   var hold = $('hold');
   if (hold) hold.addEventListener('click', function () { var on = hold.parentNode.classList.toggle('held'); hold.setAttribute('aria-pressed', on); hold.setAttribute('aria-label', on ? 'Play the moving headline' : 'Pause the moving headline'); });
 
+  /* ---------- round WhatsApp button: choose a ready message ---------- */
+  var waBox = $('wabox');
+  if (waBox) {
+    var waWrap = waBox.parentNode, waBtn = waWrap.querySelector('.wabtn');
+    var showChat = function (v) { waBox.hidden = !v; waWrap.classList.toggle('open', v); waBtn.setAttribute('aria-expanded', v); if (v) waBox.querySelector('.waq a').focus({ preventScroll: true }); };
+    waBtn.setAttribute('role', 'button'); waBtn.setAttribute('aria-controls', 'wabox'); waBtn.setAttribute('aria-expanded', 'false');
+    waBtn.addEventListener('click', function (e) { e.preventDefault(); showChat(waBox.hidden); });
+    waBtn.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); showChat(waBox.hidden); } });
+    waBox.addEventListener('click', function (e) { if (e.target.closest('a')) showChat(false); });
+    document.addEventListener('pointerdown', function (e) { if (!waBox.hidden && !waWrap.contains(e.target)) showChat(false); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && !waBox.hidden) { showChat(false); waBtn.focus(); } });
+  }
+
   /* ---------- work page: show one type at a time ---------- */
   var cards = $('cards'), tabs = $('tabs');
   if (cards) {
