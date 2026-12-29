@@ -250,3 +250,13 @@ a.pic{display:block}.uses{font-size:16px}.flow+.flow{margin-top:clamp(80px,9vw,1
 .pic.cut img[src*=visitor]{object-position:0 0}#tabs{scroll-margin-top:28px}
 .auto .two dt{color:var(--ivory)}.auto .two dd{color:var(--beige)}
 .story.sand{background:var(--beige)}.story .wf{margin-top:clamp(56px,7vw,96px)}.story .seeall{margin-top:clamp(36px,4vw,56px)}
+/* sending an enquiry */
+.send{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px var(--pad);background:var(--deep);color:var(--ivory);overflow:auto;animation:sendin .45s cubic-bezier(.2,.8,.2,1)}.send::backdrop{background:var(--deep)}@keyframes sendin{from{clip-path:circle(0 at 50% 80%)}to{clip-path:circle(150% at 50% 80%)}}
+.send[open]{display:grid;place-items:center}.sendin{width:min(680px,100%);text-align:center;display:grid;justify-items:center;gap:14px}.send svg{width:min(480px,100%);overflow:visible;margin-bottom:18px}
+.send h2{font-size:clamp(32px,5vw,60px);outline:0}.send p{margin-top:16px;color:var(--beige);font-size:clamp(18px,2vw,23px)}.send .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px;animation:arrive .5s both}.send .btns[hidden]{display:none}
+.send path{fill:none;stroke-linecap:round;stroke-linejoin:round}.way{stroke:rgb(232 220 197/.28);stroke-width:3}.run{stroke:#dca94a;stroke-width:4;stroke-dasharray:.28 1;stroke-dashoffset:.28;animation:run 1.25s cubic-bezier(.5,0,.4,1) infinite}@keyframes run{to{stroke-dashoffset:-1}}
+.from{fill:var(--beige)}.dot{fill:#ffd27a;offset-path:path("M24 108C96 108 96 40 180 40S264 75 300 75");animation:fly 1.25s cubic-bezier(.5,0,.4,1) infinite}@keyframes fly{from{offset-distance:0}to{offset-distance:100%}}
+.ring{fill:none;stroke:rgb(232 220 197/.5);stroke-width:3}.disc{fill:#dca94a;transform-box:fill-box;transform-origin:center;transform:scale(0)}.tick{stroke:var(--night);stroke-width:7;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
+.done .run{animation:none;stroke-dasharray:none}.done .dot,.fail .dot,.fail .run{animation:none;opacity:0}.done .disc{transform:scale(1);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.done .tick{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .4s .28s,opacity 0s .28s}.done .ring{transform-box:fill-box;transform-origin:center;stroke:#dca94a;animation:pulse 1s .1s ease-out both}@keyframes pulse{to{transform:scale(2.1);opacity:0}}
+.done h2,.fail h2{animation:arrive .5s both}
+@media(prefers-reduced-motion:reduce){.dot,.run{opacity:0}.send .disc,.send .tick{transition:none}}

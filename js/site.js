@@ -167,8 +167,23 @@
   new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); demo(0); } }, { threshold: .4 }).observe($('steps'));
   }
 
+  /* ---------- full-screen message while an enquiry is sent, and after ---------- */
+  function status(name) {
+    var d = document.createElement('dialog'); d.className = 'send'; d.setAttribute('aria-labelledby', 'send-h');
+    d.innerHTML = '<div class="sendin"><svg viewBox="0 0 360 150" aria-hidden="true"><path class="way" d="M24 108C96 108 96 40 180 40S264 75 300 75"/><path class="run" pathLength="1" d="M24 108C96 108 96 40 180 40S264 75 300 75"/><circle class="from" cx="24" cy="108" r="9"/><circle class="dot" r="9"/><circle class="ring" cx="300" cy="75" r="36"/><circle class="disc" cx="300" cy="75" r="36"/><path class="tick" pathLength="1" d="M283 76l12 12 23-25"/></svg><div role="status"><h2 id="send-h" tabindex="-1">Your query is being submitted</h2><p>This takes a moment.</p></div><div class="btns" hidden></div></div>';
+    document.body.append(d); d.showModal(); var h = d.querySelector('h2'), p = d.querySelector('p'), b = d.querySelector('.btns'), busy = true; h.focus();
+    d.addEventListener('cancel', function (e) { if (busy) e.preventDefault(); }); d.addEventListener('close', function () { d.remove(); });
+    return function (good) {
+      busy = false; d.classList.add(good ? 'done' : 'fail');
+      h.textContent = good ? 'Your query has been submitted' : 'Your query was not sent';
+      p.textContent = good ? 'Thank you, ' + name.split(' ')[0] + '. Our team will contact you within 24 hours.' : 'Check your connection and try again. What you typed is still in the form.';
+      b.innerHTML = '<button class="btn" type="button">' + (good ? 'Done' : 'Back to the form') + '</button><a class="btn line" target="_blank" rel="noopener" href="https://wa.me/447394499329">' + (good ? 'Need it sooner? WhatsApp us' : 'Message us on WhatsApp') + '</a>';
+      b.hidden = false; b.firstChild.addEventListener('click', function () { d.close(); }); b.firstChild.focus({ preventScroll: true });
+    };
+  }
+
   /* ---------- enquiry form: saved to the admin panel and emailed (same table as the current site) ---------- */
-  var SB_URL = 'https://tkvrurqvdsjkjtqcikjf.supabase.co', SB_KEY = 'sb_publishable_VtRnTLxOwclmkBv3_FUhzg_0SKe3PIF', MAIL = 'deveaseorg786@gmail.com';
+  var SB_URL = 'https://tkvrurqvdsjkjtqcikjf.supabase.co', SB_KEY = 'sb_publishable_VtRnTLxOwclmkBv3_FUhzg_0SKe3PIF';
   var form = $('enquiry'), sent = $('sent'), live = /devease/.test(location.hostname);
   if (form) {
   if ($('list')) $('list').addEventListener('click', function (e) { var s = e.target.dataset.s; if (!s) return; $('f-service').value = s; $('contact').scrollIntoView(); $('f-name').focus({ preventScroll: true }); });
@@ -176,14 +191,17 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault(); if (!form.reportValidity() || form._honey.value) return;
     var v = function (n, max) { return String(form.elements[n].value).trim().slice(0, max) || null; };
-    if (!live) { sent.textContent = 'This is a preview, so nothing was sent. On the live site this goes to your admin panel and email.'; return; }
     var data = { name: v('name', 120), email: v('email', 200), phone: v('phone', 40), company: v('company', 160), service: v('service', 120), message: v('message', 5000), lang: 'en', page: location.pathname.slice(0, 300), source: (get('devease_src') || 'direct').slice(0, 120) };
-    var btn = form.querySelector('button'); btn.disabled = true; sent.textContent = 'Sending your request…';
-    var save = fetch(SB_URL + '/rest/v1/devease_queries', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(data) }).then(function (r) { if (!r.ok) throw 0; });
-    var m = new FormData(); Object.keys(data).forEach(function (k) { m.append(k, data[k] || '-'); }); m.append('_subject', 'New DevEase enquiry: ' + data.name); m.append('_template', 'table'); m.append('_captcha', 'false'); m.append('_replyto', data.email);
-    var mail = fetch('https://formsubmit.co/ajax/' + MAIL, { method: 'POST', keepalive: true, headers: { Accept: 'application/json' }, body: m }).then(function (r) { if (!r.ok) throw 0; });
-    /* Confirm as soon as one of the two has worked; the slower one carries on in the background. */
-    Promise.any([save, mail]).then(function () { sent.textContent = 'We have your request and will reply within one business day.'; form.reset(); }, function () { sent.textContent = 'Your request was not sent. Try again, or message us on WhatsApp.'; }).then(function () { btn.disabled = false; });
+    var btn = form.querySelector('button'); btn.disabled = true; sent.textContent = '';
+    var box = status(data.name), t0 = Date.now(), job;
+    if (!live) job = new Promise(function (r) { setTimeout(r, 1500); });                       // preview: shows the messages, sends nothing
+    else {
+      var save = fetch(SB_URL + '/rest/v1/devease_queries', { method: 'POST', keepalive: true, headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(data) }).then(function (r) { if (!r.ok) throw 0; });
+      var mail = fetch('/api/enquiry', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then(function (r) { if (!r.ok) throw 0; });
+      job = Promise.any([save, mail]);                                                          // one of the two is enough for the visitor; the other carries on
+    }
+    var ok = function (v) { return function () { setTimeout(function () { box(v); btn.disabled = false; if (v) form.reset(); }, Math.max(0, 1900 - (Date.now() - t0))); }; };
+    job.then(ok(true), ok(false));
   });
   }
 
