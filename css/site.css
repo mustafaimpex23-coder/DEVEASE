@@ -289,13 +289,13 @@ a.pic{display:block}.uses{font-size:16px}.flow+.flow{margin-top:clamp(80px,9vw,1
 /* phone: same as the laptop, the film fills the whole first screen behind the text, the buttons and the logo */
 .hero{display:block;padding-bottom:0;overflow:hidden}
 .hero .in{display:block;position:relative;z-index:1;align-content:start;min-height:max(calc(100svh - 120px),560px);padding-top:34px;padding-bottom:140px;width:100%}
-.hero #back{position:absolute;inset:-150px 0 0;width:100%;height:calc(100% + 150px);aspect-ratio:auto;object-fit:cover;object-position:50% 50%;filter:brightness(1.2) contrast(1.12) saturate(1.2)}
-.hero{isolation:isolate}.hero::after{display:block;mix-blend-mode:lighten;background:linear-gradient(#103d2e 26%,rgb(16 61 46/0) 56%,rgb(16 61 46/0) 84%,#103d2e)}
+.hero #back{position:absolute;inset:-128px 0 auto;width:100%;height:calc(100% + 200px);aspect-ratio:auto;object-fit:cover;object-position:50% 50%;filter:none}
+.hero{isolation:isolate}.hero::after{display:block;mix-blend-mode:lighten;background:linear-gradient(#103d2e 20%,rgb(16 61 46/0) 46%)}
 .hero h1,.hero p{text-shadow:0 1px 2px rgb(6 30 22/.9),0 0 8px rgb(10 44 32/.9),0 0 18px rgb(10 44 32/.8)}.hero p{color:var(--ivory)}
 .hero .act .line{background:rgb(16 61 46/.86)}
-.hero #logo3d{position:absolute;left:calc(var(--pad) - 6px);bottom:14px;width:130px;height:112px;margin:0}
+.hero #logo3d{position:absolute;left:calc(var(--pad) - 6px);bottom:12px;width:96px;height:84px;margin:0}
 }
-@media(max-width:560px){.hero .in{padding-top:28px}.hero h1{font-size:clamp(31px,9vw,37px)}.hero p{margin-top:14px;font-size:17px;line-height:1.5}.hero .act{margin-top:22px}.hero .node{margin-top:18px!important}}
+@media(max-width:560px){.hero .in{padding-top:22px}.hero h1{font-size:clamp(31px,9vw,37px)}.hero p{margin-top:14px;font-size:17px;line-height:1.5}.hero .act{margin-top:22px}.hero .node{margin-top:18px!important}}
 
 #film .tap{display:none;position:absolute;left:0;right:0;top:calc(50% + min(130px,28vw));text-align:center;font-size:18px;color:var(--ivory)}#film.ask .tap{display:block}
-#film.quiet #sound{display:none}
+#film.quiet #sound{background:var(--ivory);color:#103d2e}

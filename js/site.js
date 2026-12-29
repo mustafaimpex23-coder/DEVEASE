@@ -34,7 +34,7 @@
       reel.muted = true; label();
       go().catch(function (e) { if (e.name !== 'AbortError') { clearTimeout(timer); film.classList.add('ask'); } });   // battery saver: one tap starts it
     });
-    ['pointerdown', 'pointerup', 'touchend', 'click'].forEach(function (n) { film.addEventListener(n, touch); });
+    ['pointerdown', 'touchend', 'click'].forEach(function (n) { film.addEventListener(n, touch); });
     addEventListener('keydown', touch);
   }
   function go() { var p = reel.play(); return p || Promise.resolve(); }
@@ -53,7 +53,7 @@
   var back = $('back'), backOn = false;
   function playBack() {
     if (still || backOn) return; backOn = true;
-    back.src = innerWidth <= 860 ? 'media/back-phone.mp4' : 'media/back.mp4';
+    back.src = innerWidth <= 860 ? 'media/back-phone-2.mp4' : 'media/back.mp4';
     if (innerWidth > 860) back.addEventListener('loadedmetadata', function () { back.currentTime = 1.4; }, { once: true });
     back.addEventListener('playing', function () { back.classList.add('on'); }, { once: true });
     new IntersectionObserver(function (e) { if (e[0].isIntersecting) back.play().catch(function () {}); else back.pause(); }).observe(back);
