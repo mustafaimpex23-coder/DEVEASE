@@ -286,12 +286,14 @@ a.pic{display:block}.uses{font-size:16px}.flow+.flow{margin-top:clamp(80px,9vw,1
 .wa{transition:opacity .25s,visibility .25s,transform .25s}.wa.away{opacity:0;visibility:hidden;transform:translateY(16px)}
 /* phones: the film gets its own space under the buttons, at its real proportions */
 @media(max-width:860px){
-/* phone: the film runs behind the text; its action sits in the lower half, so the words stay on calm green */
-.hero{display:block;padding-bottom:128px}.hero::after{display:none}
-.hero .in{display:block;position:relative;z-index:1;align-content:start;min-height:max(calc(100svh - 90px),176vw);padding-top:34px;padding-bottom:0;width:100%}
-.hero #back{position:absolute;inset:0 0 100px;width:100%;height:calc(100% - 100px);aspect-ratio:auto;object-fit:cover;object-position:50% 100%;filter:brightness(1.35);-webkit-mask-image:linear-gradient(transparent 26%,#000 52%,#000 84%,transparent);mask-image:linear-gradient(transparent 26%,#000 52%,#000 84%,transparent)}
-.hero .act .line{background:rgb(16 61 46/.92)}
-.hero #logo3d{position:absolute;left:calc(var(--pad) - 6px);bottom:-118px;width:140px;height:120px;margin:0}
+/* phone: same as the laptop, the film fills the whole first screen behind the text, the buttons and the logo */
+.hero{display:block;padding-bottom:0;overflow:hidden}
+.hero .in{display:block;position:relative;z-index:1;align-content:start;min-height:max(calc(100svh - 120px),560px);padding-top:34px;padding-bottom:140px;width:100%}
+.hero #back{position:absolute;inset:-200px 0 0;width:100%;height:calc(100% + 200px);aspect-ratio:auto;object-fit:cover;object-position:50% 50%;filter:brightness(1.45)}
+.hero::after{display:block;background:linear-gradient(#103d2e,rgb(16 61 46/.62) 16%,rgb(16 61 46/.5) 46%,transparent 62%,transparent 86%,#103d2e)}
+.hero h1,.hero p{text-shadow:0 0 4px rgb(14 54 40/.95),0 0 14px rgb(14 54 40/.95),0 0 26px rgb(14 54 40/.7)}.hero p{color:var(--ivory)}
+.hero .act .line{background:rgb(16 61 46/.86)}
+.hero #logo3d{position:absolute;left:calc(var(--pad) - 6px);bottom:14px;width:130px;height:112px;margin:0}
 }
 @media(max-width:560px){.hero .in{padding-top:28px}.hero h1{font-size:clamp(31px,9vw,37px)}.hero p{margin-top:14px;font-size:17px;line-height:1.5}.hero .act{margin-top:22px}.hero .node{margin-top:18px!important}}
 
