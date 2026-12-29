@@ -53,7 +53,7 @@
 
   /* ---------- menu: a gold dot follows the pointer, Work and Services open a panel ---------- */
   var menu = $('menu'), nav = $('nav'), wide = matchMedia('(min-width:861px)'), tidy, soon;
-  function open(v) { nav.classList.toggle('open', v); menu.setAttribute('aria-expanded', v); menu.textContent = v ? 'Close' : 'Menu'; if (!wide.matches) document.body.style.overflow = v ? 'hidden' : ''; }
+  function open(v) { if (v && !wide.matches) nav.style.height = innerHeight - nav.closest('.top').getBoundingClientRect().bottom + 'px'; nav.classList.toggle('open', v); menu.setAttribute('aria-expanded', v); menu.textContent = v ? 'Close' : 'Menu'; if (!wide.matches) document.body.style.overflow = v ? 'hidden' : ''; }
   menu.addEventListener('click', function () { open(!nav.classList.contains('open')); });
   [].forEach.call(nav.children, function (c, i) { c.style.setProperty('--k', i); });
   var groups = [].slice.call(nav.querySelectorAll('.has')), dotEl = document.createElement('i');
@@ -77,6 +77,9 @@
   document.addEventListener('pointerdown', function (e) { if (wide.matches && !nav.contains(e.target)) show(null); });
   addEventListener('resize', function () { dotTo(now); }); document.fonts.ready.then(function () { dotTo(now); });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) { open(false); show(null); } });
+
+  var hold = $('hold');
+  if (hold) hold.addEventListener('click', function () { var on = hold.parentNode.classList.toggle('held'); hold.setAttribute('aria-pressed', on); hold.setAttribute('aria-label', on ? 'Play the moving headline' : 'Pause the moving headline'); });
 
   /* ---------- work page: show one type at a time ---------- */
   var cards = $('cards'), tabs = $('tabs');
