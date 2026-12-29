@@ -91,6 +91,7 @@
     waBtn.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); showChat(waBox.hidden); } });
     waBox.addEventListener('click', function (e) { if (e.target.closest('a')) showChat(false); });
     document.addEventListener('pointerdown', function (e) { if (!waBox.hidden && !waWrap.contains(e.target)) showChat(false); });
+    if ($('enquiry') && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { var on = es[0].isIntersecting && innerWidth < 861; waWrap.classList.toggle('away', on); if (on && !waBox.hidden) showChat(false); }, { rootMargin: '-55% 0px 0px 0px' }).observe($('enquiry'));   // phones: never cover the form
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && !waBox.hidden) { showChat(false); waBtn.focus(); } });
   }
 
