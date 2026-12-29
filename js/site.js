@@ -22,19 +22,29 @@
     film.classList.add('out'); root.style.overflow = document.body.style.overflow = 'visible';
     setTimeout(function () { root.classList.remove('has-film'); root.style.overflow = document.body.style.overflow = ''; reel.pause(); layout(); }, 900);
   }
+  var tall = innerHeight > innerWidth * 1.2, waiting = true;                      // waiting: the browser is holding the sound back until the first touch
   function startFilm() {
-    if (!reel.src) { reel.src = innerHeight > innerWidth * 1.2 ? 'media/film-tall.mp4' : innerWidth < 900 ? 'media/film-small.mp4' : 'media/film.mp4'; reel.preload = 'auto'; }
-    reel.muted = true; label();
-    var t0 = Date.now(), begun = false;
-    timer = setTimeout(function () { if (!begun) endFilm(); }, 25000);           // very slow connection: go straight to the site
-    function begin() {
-      if (begun) return; begun = true; clearTimeout(timer);
-      setTimeout(function () { var p = reel.play(); if (p) p.then(function () { film.classList.add('on'); }).catch(function () { film.addEventListener('pointerdown', function () { reel.play().then(function () { film.classList.add('on'); }); }, { once: true }); }); }, Math.max(0, 1100 - (Date.now() - t0)));
-    }
-    if (reel.readyState >= 3) begin(); else reel.addEventListener('canplay', begin, { once: true });
+    reel.src = tall ? 'media/film-phone.mp4' : innerWidth < 900 ? 'media/film-small.mp4' : 'media/film.mp4';
+    timer = setTimeout(endFilm, 20000);                                           // very slow connection: go straight to the site
+    reel.addEventListener('playing', function () { clearTimeout(timer); film.classList.remove('ask'); film.classList.add('on'); label(); });
+    // play() is called at once: many phones do not download a video before they are told to play it
+    reel.muted = false;
+    go().catch(function (e) {
+      if (e.name === 'AbortError') return;
+      reel.muted = true; label();
+      go().catch(function (e) { if (e.name !== 'AbortError') { clearTimeout(timer); film.classList.add('ask'); } });   // battery saver: one tap starts it
+    });
+    ['touchend', 'click', 'keydown'].forEach(function (n) { film.addEventListener(n, touch); });
+    addEventListener('keydown', touch);
   }
-  function label() { sound.textContent = reel.muted ? 'Sound on' : 'Sound off'; }
-  sound.addEventListener('click', function () { reel.muted = !reel.muted; label(); });
+  function go() { var p = reel.play(); return p || Promise.resolve(); }
+  function hear(on) {
+    reel.muted = !on; label();
+    go().catch(function () { if (on && !film.classList.contains('out')) { reel.muted = true; waiting = true; label(); go().catch(function () {}); } });
+  }
+  function touch(e) { if (!waiting || e.key === 'Escape' || e.target.closest && e.target.closest('.bar')) return; waiting = false; if (reel.muted || reel.paused) hear(true); }
+  function label() { sound.textContent = !reel.muted ? 'Sound off' : waiting ? 'Tap for sound' : 'Sound on'; }
+  sound.addEventListener('click', function () { waiting = false; hear(reel.muted); });
   $('skip').addEventListener('click', endFilm); reel.addEventListener('ended', endFilm); reel.addEventListener('error', endFilm);
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('has-film')) endFilm(); });
   if (root.classList.contains('has-film')) startFilm(); else { logo(); addEventListener('load', function () { playBack(); }); }
@@ -43,8 +53,8 @@
   var back = $('back'), backOn = false;
   function playBack() {
     if (still || backOn) return; backOn = true;
-    back.src = innerWidth < 900 ? 'media/back-small.mp4' : 'media/back.mp4';
-    back.addEventListener('loadedmetadata', function () { back.currentTime = 1.4; }, { once: true });
+    back.src = innerWidth <= 860 ? 'media/back-phone.mp4' : 'media/back.mp4';
+    if (innerWidth > 860) back.addEventListener('loadedmetadata', function () { back.currentTime = 1.4; }, { once: true });
     back.addEventListener('playing', function () { back.classList.add('on'); }, { once: true });
     new IntersectionObserver(function (e) { if (e[0].isIntersecting) back.play().catch(function () {}); else back.pause(); }).observe(back);
   }
