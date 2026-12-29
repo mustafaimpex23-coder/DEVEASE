@@ -53,8 +53,8 @@
   var back = $('back'), backOn = false;
   function playBack() {
     if (still || backOn) return; backOn = true;
-    back.src = innerWidth <= 860 ? 'media/back-phone-2.mp4' : 'media/back.mp4';
-    if (innerWidth > 860) back.addEventListener('loadedmetadata', function () { back.currentTime = 1.4; }, { once: true });
+    back.src = innerWidth <= 860 ? 'media/back-phone-2.mp4' : 'media/back-2.mp4';
+    if (innerWidth > 860) back.addEventListener('loadedmetadata', function () { back.currentTime = 1; }, { once: true });
     back.addEventListener('playing', function () { back.classList.add('on'); }, { once: true });
     new IntersectionObserver(function (e) { if (e[0].isIntersecting) back.play().catch(function () {}); else back.pause(); }).observe(back);
   }
